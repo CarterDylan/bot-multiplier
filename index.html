@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Bot Multiplier" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0284c7" />
-  <title>Bot Multiplier — UK Times Tables Adventure</title>
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230284c7'/%3E%3Crect x='22' y='28' width='56' height='46' rx='14' fill='%2338bdf8' stroke='%230f172a' stroke-width='5'/%3E%3Ccircle cx='39' cy='49' r='7' fill='%230f172a'/%3E%3Ccircle cx='61' cy='49' r='7' fill='%230f172a'/%3E%3Crect x='36' y='61' width='28' height='6' rx='3' fill='%234ade80'/%3E%3Cline x1='50' y1='14' x2='50' y2='28' stroke='%230f172a' stroke-width='5'/%3E%3Ccircle cx='50' cy='12' r='6' fill='%23facc15' stroke='%230f172a' stroke-width='3'/%3E%3C/svg%3E" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Bot Multiplier</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 
   <style>
     :root {
@@ -71,7 +71,7 @@
 
     /* HEADER */
     .app-header {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border: 3px solid var(--ink);
       border-radius: 20px;
@@ -98,7 +98,7 @@
       width: 36px;
       height: 36px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
       border: 2.5px solid var(--ink);
       display: flex;
       align-items: center;
@@ -570,7 +570,7 @@
 
   <!-- MODAL 1: WELCOME SETUP -->
   <div id="welcome-modal" class="modal-backdrop hidden">
-    <div class="modal-box" style="text-align:center; border-color:#0284c7;">
+    <div class="modal-box" style="text-align:center; border-color:#2563eb;">
       <div style="font-size:2.4rem;">🤖</div>
       <div style="font-size:1.35rem; font-weight:900;">Welcome to Bot Multiplier!</div>
       <p style="font-size:0.9rem; font-weight:700; color:#475569;">
@@ -663,72 +663,7 @@
       'use strict';
 
       /* -------------------------------------------------
-         1. PWA MANIFEST & HIGH-RES ICON
-         ------------------------------------------------- */
-      function initPWA() {
-        try {
-          var canvas = document.createElement('canvas');
-          canvas.width = 192;
-          canvas.height = 192;
-          var ctx = canvas.getContext('2d');
-          if (ctx) {
-            var grad = ctx.createLinearGradient(0, 0, 192, 192);
-            grad.addColorStop(0, '#0284c7');
-            grad.addColorStop(1, '#38bdf8');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 192, 192);
-
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(91, 24, 10, 26);
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.arc(96, 22, 11, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.strokeStyle = '#0f172a';
-            ctx.lineWidth = 8;
-            ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(38, 50, 116, 98, 26);
-            else ctx.rect(38, 50, 116, 98);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.arc(72, 92, 12, 0, Math.PI * 2);
-            ctx.arc(120, 92, 12, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#4ade80';
-            ctx.fillRect(68, 120, 56, 12);
-
-            var pngUrl = canvas.toDataURL('image/png');
-            var touchIcon = document.createElement('link');
-            touchIcon.rel = 'apple-touch-icon';
-            touchIcon.href = pngUrl;
-            document.head.appendChild(touchIcon);
-
-            var manifestObj = {
-              name: 'Bot Multiplier',
-              short_name: 'BotMult',
-              start_url: '.',
-              display: 'standalone',
-              background_color: '#e0f2fe',
-              theme_color: '#0284c7',
-              icons: [{ src: pngUrl, sizes: '192x192', type: 'image/png' }]
-            };
-            var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-            var manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = URL.createObjectURL(blob);
-            document.head.appendChild(manifestLink);
-          }
-        } catch (e) {}
-      }
-
-      /* -------------------------------------------------
-         2. CONSTANTS & 40-ITEM WORKSHOP CATALOGUE
+         1. CONSTANTS & 40-ITEM WORKSHOP CATALOGUE
          ------------------------------------------------- */
       var STORAGE_KEY = 'bot_multiplier_pwa_v5';
 
@@ -802,7 +737,7 @@
       };
 
       /* -------------------------------------------------
-         3. STATE MANAGEMENT
+         2. STATE MANAGEMENT
          ------------------------------------------------- */
       function getDefaultState() {
         return {
@@ -869,7 +804,7 @@
       var currentWsCategory = 'paint';
 
       /* -------------------------------------------------
-         4. WEB AUDIO SFX & 8-TRACK CHIPTUNE JUKEBOX
+         3. WEB AUDIO SFX & 8-TRACK CHIPTUNE JUKEBOX
          ------------------------------------------------- */
       var audioCtx = null;
       var musicTimer = null;
@@ -1015,7 +950,7 @@
       }
 
       /* -------------------------------------------------
-         5. CONFETTI
+         4. CONFETTI
          ------------------------------------------------- */
       function burstConfetti() {
         try {
@@ -1060,7 +995,7 @@
       }
 
       /* -------------------------------------------------
-         6. CUSTOM ROBOT SVG (TUMMY NAME + GIANT WINGS)
+         5. CUSTOM ROBOT SVG (TUMMY NAME + GIANT WINGS)
          ------------------------------------------------- */
       function getPaintObj() {
         return SHOP_ITEMS.paint.find(function (x) { return x.id === state.equipped.paint; }) || SHOP_ITEMS.paint[0];
@@ -1160,7 +1095,7 @@
       }
 
       /* -------------------------------------------------
-         7. NAVIGATION & HOME
+         6. NAVIGATION & HOME
          ------------------------------------------------- */
       function showView(viewId) {
         stopQuizTimer();
@@ -1216,7 +1151,7 @@
       }
 
       /* -------------------------------------------------
-         8. QUIZ ENGINE
+         7. QUIZ ENGINE
          ------------------------------------------------- */
       var quiz = {
         stage: 1, questions: [], index: 0, score: 0, streak: 0, bestStreak: 0,
@@ -1450,7 +1385,7 @@
       }
 
       /* -------------------------------------------------
-         9. WORKSHOP
+         8. WORKSHOP
          ------------------------------------------------- */
       function renderWorkshop() {
         document.getElementById('ws-bolts').textContent = String(state.bolts);
@@ -1498,7 +1433,7 @@
       }
 
       /* -------------------------------------------------
-         10. MODALS
+         9. MODALS
          ------------------------------------------------- */
       function openChartModal() {
         var tbl = state.activeTable;
@@ -1544,7 +1479,7 @@
       }
 
       /* -------------------------------------------------
-         11. EVENT BINDINGS
+         10. EVENT BINDINGS
          ------------------------------------------------- */
       function bindEvents() {
         document.getElementById('brand-home-btn').addEventListener('click', function () { SFX.click(); refreshHeaderAndHome(); showView('view-home'); });
@@ -1688,7 +1623,6 @@
       }
 
       function boot() {
-        initPWA();
         refreshHeaderAndHome();
         bindEvents();
         if (!state.setupComplete) openWelcomeModal();
