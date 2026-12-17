@@ -3,31 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Bot Multiplier - UK Times Tables Adventure</title>
-
-  <!-- Native Tablet Home-Screen & Standalone App Metadata -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Bot Multiplier" />
-  <meta name="application-name" content="Bot Multiplier" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0284c7" />
-
-  <!-- Embedded SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cline x1='64' y1='26' x2='64' y2='12' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='11' r='6' fill='%23facc15'/%3E%3Crect x='26' y='28' width='76' height='54' rx='18' fill='%2338bdf8' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='36' y='38' width='56' height='34' rx='10' fill='%230f172a'/%3E%3Ccircle cx='51' cy='53' r='7' fill='%23ffffff'/%3E%3Ccircle cx='77' cy='53' r='7' fill='%23ffffff'/%3E%3Ccircle cx='52' cy='53' r='3.5' fill='%230f172a'/%3E%3Ccircle cx='78' cy='53' r='3.5' fill='%230f172a'/%3E%3Cpath d='M54 63 Q64 69 74 63' stroke='%234ade80' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Crect x='34' y='88' width='60' height='28' rx='10' fill='%23ffffff'/%3E%3Ctext x='64' y='108' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='18' fill='%230284c7'%3E2%C3%97%3C/text%3E%3C/svg%3E" />
+  <title>Bot Multiplier — UK Times Tables Adventure</title>
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230284c7'/%3E%3Crect x='22' y='28' width='56' height='46' rx='14' fill='%2338bdf8' stroke='%230f172a' stroke-width='5'/%3E%3Ccircle cx='39' cy='49' r='7' fill='%230f172a'/%3E%3Ccircle cx='61' cy='49' r='7' fill='%230f172a'/%3E%3Crect x='36' y='61' width='28' height='6' rx='3' fill='%234ade80'/%3E%3Cline x1='50' y1='14' x2='50' y2='28' stroke='%230f172a' stroke-width='5'/%3E%3Ccircle cx='50' cy='12' r='6' fill='%23facc15' stroke='%230f172a' stroke-width='3'/%3E%3C/svg%3E" />
 
   <style>
-    /* =========================================================================
-       1. SELF-CONTAINED DESIGN SYSTEM & RESPONSIVE LAYOUT (ZERO EXTERNAL DEPS)
-       ========================================================================= */
     :root {
-      --bg-sky: #f0f9ff;
-      --bg-dots: #bae6fd;
+      --bg-grad: linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 45%, #fef9c3 100%);
       --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --radius-lg: 20px;
-      --radius-xl: 26px;
+      --ink: #0f172a;
+      --muted: #475569;
+      --sky: #0284c7;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
     }
 
     * {
@@ -38,1502 +37,689 @@
     }
 
     html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      overflow-x: hidden;
       overscroll-behavior-y: none;
       touch-action: manipulation;
     }
 
     body {
-      font-family: "Trebuchet MS", "Rounded Mplus 1c", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-sky);
-      background-image: radial-gradient(var(--bg-dots) 2px, transparent 2px);
-      background-size: 26px 26px;
-      color: var(--text-main);
-      min-height: 100vh;
-      min-height: 100dvh;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(16px + var(--safe-bottom));
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
       display: flex;
       flex-direction: column;
-      user-select: none;
-      -webkit-user-select: none;
-      overflow-x: hidden;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Chunky 3D Arcade Buttons */
-    .btn {
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      border-radius: 16px;
-      font-family: inherit;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
-      position: relative;
-      top: 0;
-      text-align: center;
-      line-height: 1.2;
-      touch-action: manipulation;
     }
 
-    .btn:hover:not(:disabled) {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-    }
+    .hidden { display: none !important; }
 
-    .btn:active:not(:disabled) {
-      transform: translateY(4px);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-blue {
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-      box-shadow: 0 5px 0 #0369a1;
-      color: #ffffff;
-    }
-    .btn-blue:active:not(:disabled) { box-shadow: 0 1px 0 #0369a1; }
-
-    .btn-green {
-      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
-      box-shadow: 0 5px 0 #15803d;
-      color: #ffffff;
-    }
-    .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 #15803d; }
-
-    .btn-amber {
-      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
-      box-shadow: 0 5px 0 #b45309;
-      color: #ffffff;
-    }
-    .btn-amber:active:not(:disabled) { box-shadow: 0 1px 0 #b45309; }
-
-    .btn-purple {
-      background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
-      box-shadow: 0 5px 0 #6b21a8;
-      color: #ffffff;
-    }
-    .btn-purple:active:not(:disabled) { box-shadow: 0 1px 0 #6b21a8; }
-
-    .btn-rose {
-      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
-      box-shadow: 0 5px 0 #9f1239;
-      color: #ffffff;
-    }
-    .btn-rose:active:not(:disabled) { box-shadow: 0 1px 0 #9f1239; }
-
-    .btn-slate {
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-      box-shadow: 0 4px 0 #94a3b8;
-      color: #1e293b;
-      border: 2px solid #cbd5e1;
-    }
-    .btn-slate:active:not(:disabled) { box-shadow: 0 1px 0 #94a3b8; }
-
-    /* Top Header */
-    .top-bar {
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 4px solid #bae6fd;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.08);
-    }
-
-    .top-bar-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 10px 16px;
+    .app-shell {
+      width: 100%;
+      max-width: 780px;
+      padding: 10px 12px 24px;
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* HEADER */
+    .app-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.14);
+      position: sticky;
+      top: calc(6px + var(--safe-top));
+      z-index: 40;
     }
 
-    .brand-btn {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: none;
-      border: none;
+      gap: 8px;
       cursor: pointer;
-      text-align: left;
-      font-family: inherit;
     }
 
-    .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border: 2.5px solid var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      border: 2px solid #ffffff;
-      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+      font-size: 1.25rem;
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.2rem;
+      font-size: 1.02rem;
       font-weight: 900;
-      color: #0f172a;
+      letter-spacing: -0.02em;
       line-height: 1.1;
     }
 
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #0284c7;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-stat {
+    .table-badge-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 14px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #0284c7;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.76rem;
       font-weight: 900;
-      font-size: 0.95rem;
+      white-space: nowrap;
+      margin-top: 2px;
     }
 
-    .pill-table {
-      background: #e0f2fe;
-      border: 2px solid #7dd3fc;
-      color: #0369a1;
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .pill-bolts {
       background: #fef3c7;
-      border: 2px solid #fcd34d;
+      border: 2px solid #d97706;
       color: #92400e;
-    }
-
-    .pill-stars {
-      background: #f3e8ff;
-      border: 2px solid #d8b4fe;
-      color: #6b21a8;
-    }
-
-    .header-btn {
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      border-radius: 12px;
-    }
-
-    /* Main Container */
-    .main-wrap {
-      flex: 1;
-      max-width: 1060px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 18px 16px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    /* Cards & Hero */
-    .card {
-      background: #ffffff;
-      border-radius: var(--radius-xl);
-      border: 4px solid #bae6fd;
-      padding: 20px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 22px;
-      align-items: center;
-    }
-
-    .bot-showcase {
-      background: linear-gradient(180deg, #e0f2fe 0%, #ede9fe 100%);
-      border: 3px solid #7dd3fc;
-      border-radius: 22px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-
-    .bot-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #0369a1;
-      font-size: 0.68rem;
-      font-weight: 900;
-      padding: 3px 9px;
       border-radius: 999px;
-      border: 1px solid #bae6fd;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
     }
 
-    .bot-svg-box {
-      width: 165px;
-      height: 180px;
-      display: flex;
+    .icon-btn {
+      background: #f8fafc;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.25);
+      transition: transform 0.08s ease;
+    }
+
+    .icon-btn:active { transform: translateY(2px); box-shadow: none; }
+    .icon-btn.active { background: #dcfce7; border-color: #16a34a; color: #166534; }
+
+    /* BUTTONS */
+    .btn {
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      animation: floatBot 3s ease-in-out infinite;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
       gap: 6px;
-      background: #dcfce7;
-      border: 2px solid #86efac;
-      color: #166534;
-      font-size: 0.75rem;
-      font-weight: 900;
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.28);
+      transition: transform 0.08s ease;
+      user-select: none;
     }
 
-    .hero-title {
-      font-size: 1.85rem;
-      font-weight: 900;
-      color: #0f172a;
-      line-height: 1.15;
-      margin-bottom: 8px;
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(15, 23, 42, 0.28); }
+    .btn-sky { background: #0ea5e9; color: #ffffff; }
+    .btn-green { background: #22c55e; color: #ffffff; }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-purple { background: #8b5cf6; color: #ffffff; }
+    .btn-red { background: #ef4444; color: #ffffff; }
+    .btn-slate { background: #f1f5f9; color: #0f172a; }
+
+    /* CARDS & HOME */
+    .card {
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.12);
     }
 
-    .hero-title span {
-      color: #0284c7;
-    }
-
-    .hero-desc {
-      color: #475569;
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.45;
-      margin-bottom: 14px;
-    }
-
-    .mode-switch-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .segmented {
-      display: inline-flex;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      gap: 4px;
-    }
-
-    .seg-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: #475569;
-      cursor: pointer;
-    }
-
-    .seg-btn.active {
-      background: #0ea5e9;
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(14, 165, 233, 0.35);
-    }
-
-    /* 5-Stage Grid */
-    .stages-header {
+    .hero-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
     }
 
-    .stages-title {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: #0f172a;
+    .hero-text { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .hero-greeting { font-size: 1.45rem; font-weight: 900; line-height: 1.15; }
+    .hero-sub { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+
+    .hero-bot-box {
+      width: 155px;
+      height: 138px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
-    .stages-grid {
+    .stage-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .stage-card {
       background: #ffffff;
-      border-radius: 22px;
-      border: 4px solid #cbd5e1;
-      padding: 18px;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
-      transition: transform 0.15s ease;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.16);
     }
 
-    .stage-card:hover {
-      transform: translateY(-2px);
-    }
+    .stage-card:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(15, 23, 42, 0.16); }
+    .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .stage-num { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; border: 2px solid var(--ink); background: #e0f2fe; }
+    .stage-stars { font-size: 0.85rem; letter-spacing: 1px; }
+    .stage-title { font-size: 1rem; font-weight: 900; line-height: 1.15; }
+    .stage-desc { font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.25; }
+    .stage-best { font-size: 0.72rem; font-weight: 800; color: #0369a1; }
 
-    .stage-card.s1 { border-color: #6ee7b7; }
-    .stage-card.s2 { border-color: #7dd3fc; }
-    .stage-card.s3 { border-color: #fcd34d; }
-    .stage-card.s4 { border-color: #f9a8d4; }
-    .stage-card.s5 { border-color: #c4b5fd; }
+    .stage-c1 .stage-num { background: #dcfce7; }
+    .stage-c2 .stage-num { background: #e0f2fe; }
+    .stage-c3 .stage-num { background: #fef3c7; }
+    .stage-c4 .stage-num { background: #f3e8ff; }
+    .stage-c5 .stage-num { background: #ffedd5; }
+    .stage-c6 .stage-num { background: #fee2e2; }
 
-    .stage-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .stage-pill {
-      font-size: 0.72rem;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .s1 .stage-pill { background: #d1fae5; color: #065f46; }
-    .s2 .stage-pill { background: #e0f2fe; color: #075985; }
-    .s3 .stage-pill { background: #fef3c7; color: #92400e; }
-    .s4 .stage-pill { background: #fce7f3; color: #9d174d; }
-    .s5 .stage-pill { background: #ede9fe; color: #5b21b6; }
-
-    .stage-stars {
-      font-size: 1.05rem;
-      letter-spacing: 2px;
-    }
-
-    .stage-name {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #0f172a;
-      margin-bottom: 5px;
-    }
-
-    .stage-desc {
-      font-size: 0.88rem;
-      color: #475569;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .stage-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #64748b;
-      margin-bottom: 8px;
-    }
-
-    .stage-play-btn {
-      width: 100%;
-      padding: 13px;
-      font-size: 1.05rem;
-    }
-
-    /* Gameplay Arena */
-    .game-top-bar {
-      background: #ffffff;
-      border: 4px solid #bae6fd;
-      border-radius: 20px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .progress-wrap {
-      flex: 1;
-      min-width: 180px;
-      max-width: 440px;
-    }
-
-    .progress-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: #475569;
-      margin-bottom: 5px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 15px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      border: 2px solid #cbd5e1;
-      overflow: hidden;
-      padding: 1px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #34d399, #0ea5e9);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .arena-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-      align-items: stretch;
-    }
+    /* QUIZ SCREEN */
+    .quiz-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .progress-track { width: 100%; height: 14px; background: #e2e8f0; border: 2.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #0ea5e9); width: 0%; transition: width 0.25s ease; }
+    .quiz-stats-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem; font-weight: 900; }
+    .timer-pill { background: #fee2e2; color: #991b1b; border: 2px solid #dc2626; border-radius: 999px; padding: 3px 10px; font-size: 0.9rem; font-weight: 900; }
+    .streak-pill { background: #fef3c7; color: #92400e; border: 2px solid #d97706; border-radius: 999px; padding: 3px 10px; font-size: 0.82rem; font-weight: 900; }
 
     .question-box {
-      background: #ffffff;
-      border: 4px solid #7dd3fc;
-      border-radius: 26px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 320px;
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.08);
-    }
-
-    .q-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .q-badge {
-      background: #e0f2fe;
-      border: 1px solid #7dd3fc;
-      color: #0369a1;
-      font-size: 0.75rem;
-      font-weight: 900;
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .hint-btn {
-      background: #fef3c7;
-      border: 2px solid #fcd34d;
-      color: #92400e;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 900;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .hint-btn:hover {
-      background: #fde68a;
-    }
-
-    .visual-groups {
-      min-height: 86px;
-      background: #f8fafc;
-      border: 2px dashed #cbd5e1;
-      border-radius: 18px;
-      padding: 10px;
-      margin: 12px 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .group-pod {
-      background: #ffffff;
-      border: 2px solid #bae6fd;
-      border-radius: 12px;
-      padding: 5px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      animation: popIn 0.25s ease forwards;
-    }
-
-    .group-icons {
-      font-size: 1.05rem;
-      line-height: 1.15;
-      letter-spacing: 1px;
-    }
-
-    .group-count {
-      font-size: 0.7rem;
-      font-weight: 900;
-      color: #0284c7;
-      margin-top: 2px;
-    }
-
-    .equation-row {
       text-align: center;
-      font-size: 2.8rem;
-      font-weight: 900;
-      color: #0f172a;
-      margin: 10px 0;
+      padding: 16px 10px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .answer-slot {
+    .question-label { font-size: 0.82rem; font-weight: 900; color: #0369a1; text-transform: uppercase; letter-spacing: 0.05em; }
+    .question-text { font-size: clamp(2.15rem, 8.8vw, 3.25rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; }
+
+    .answer-display {
+      min-width: 120px;
+      height: 54px;
+      padding: 0 18px;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: #f0f9ff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 82px;
-      padding: 4px 14px;
-      border-radius: 18px;
-      background: #e0f2fe;
-      border: 4px solid #38bdf8;
+      font-size: 2rem;
+      font-weight: 900;
       color: #0369a1;
     }
+    .answer-display.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .answer-display.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
 
-    .answer-slot.correct {
-      background: #dcfce7;
-      border-color: #22c55e;
-      color: #15803d;
-    }
+    .feedback-banner { min-height: 24px; font-size: 0.94rem; font-weight: 900; color: var(--muted); }
+    .feedback-banner.ok { color: #15803d; }
+    .feedback-banner.err { color: #b91c1c; }
 
-    .answer-slot.wrong {
-      background: #ffe4e6;
-      border-color: #f43f5e;
-      color: #be123c;
-    }
-
-    .feedback-bar {
-      min-height: 50px;
+    .hint-panel {
+      width: 100%;
+      background: #fefce8;
+      border: 2.5px dashed #eab308;
       border-radius: 16px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-weight: 800;
-      font-size: 0.92rem;
-      background: #f1f5f9;
-      color: #64748b;
-    }
-
-    .feedback-bar.good {
-      background: #dcfce7;
-      border: 2px solid #86efac;
-      color: #166534;
-    }
-
-    .feedback-bar.retry {
-      background: #fef3c7;
-      border: 2px solid #fcd34d;
-      color: #92400e;
-    }
-
-    /* Keypad & Choices Box */
-    .controls-box {
-      background: #ffffff;
-      border: 4px solid #c7d2fe;
-      border-radius: 26px;
-      padding: 18px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.06);
+      gap: 6px;
+      align-items: center;
     }
+    .hint-text { font-size: 0.85rem; font-weight: 800; color: #854d0e; }
+    .hint-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .hint-pod { background: #ffffff; border: 2px solid #facc15; border-radius: 10px; padding: 4px 6px; display: flex; flex-wrap: wrap; gap: 2px; max-width: 96px; justify-content: center; font-size: 0.72rem; font-weight: 800; color: #713f12; }
+    .hint-dot { width: 7px; height: 7px; border-radius: 50%; background: #0ea5e9; display: inline-block; }
 
-    .keypad-grid {
+    .mode-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 7px;
+      max-width: 300px;
+      width: 100%;
+      margin: 0 auto;
     }
 
     .key-btn {
-      padding: 16px 8px;
-      font-size: 1.65rem;
-      border-radius: 16px;
-    }
-
-    .choices-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      height: 100%;
-    }
-
-    .choice-btn {
-      padding: 24px 10px;
-      font-size: 2.1rem;
-      border-radius: 22px;
-    }
-
-    /* Summary Card */
-    .summary-card {
-      max-width: 540px;
-      margin: 0 auto;
       background: #ffffff;
-      border: 4px solid #fcd34d;
-      border-radius: 28px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      height: 45px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.25);
+      user-select: none;
     }
+    .key-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25); }
+    .key-btn.key-clear { background: #fee2e2; color: #991b1b; font-size: 1rem; }
+    .key-btn.key-submit { background: #22c55e; color: #ffffff; font-size: 1rem; grid-column: span 3; height: 48px; }
 
-    .summary-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      width: 100%;
+    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; max-width: 400px; margin: 0 auto; }
+    .choice-btn { background: #f0f9ff; border: 3px solid var(--ink); border-radius: 18px; padding: 14px 10px; font-size: 1.65rem; font-weight: 900; color: var(--ink); cursor: pointer; box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22); }
+    .choice-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(15, 23, 42, 0.22); }
+
+    /* SUMMARY */
+    .summary-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .summary-stars { font-size: 2.3rem; letter-spacing: 6px; }
+    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+    .stat-tile { background: #f8fafc; border: 2.5px solid var(--ink); border-radius: 16px; padding: 10px 6px; }
+    .stat-val { font-size: 1.35rem; font-weight: 900; }
+    .stat-lbl { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+
+    /* WORKSHOP */
+    .workshop-preview { background: radial-gradient(circle at 50% 45%, #e0f2fe 0%, #ffffff 70%); border: 3px solid var(--ink); border-radius: 22px; height: 195px; display: flex; align-items: center; justify-content: center; padding: 8px; }
+    .ws-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .ws-tab { background: #f1f5f9; border: 2.5px solid var(--ink); border-radius: 12px; padding: 7px 12px; font-size: 0.82rem; font-weight: 900; white-space: nowrap; cursor: pointer; }
+    .ws-tab.active { background: #0ea5e9; color: #ffffff; }
+    .ws-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .ws-item { background: #f8fafc; border: 2.5px solid var(--ink); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; text-align: center; }
+    .ws-item.equipped { background: #dcfce7; border-color: #16a34a; }
+    .ws-swatch { width: 34px; height: 34px; border-radius: 10px; border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+    .ws-name { font-size: 0.85rem; font-weight: 900; }
+    .ws-status { font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; }
+    .ws-item.equipped .ws-status { background: #16a34a; color: #ffffff; }
+
+    /* MODALS */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-box { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: #ffffff; border: 4px solid var(--ink); border-radius: 26px; padding: 18px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35); display: flex; flex-direction: column; gap: 12px; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .modal-title { font-size: 1.15rem; font-weight: 900; }
+    .field-label { display: block; font-size: 0.8rem; font-weight: 900; color: var(--muted); margin-bottom: 4px; }
+    .text-input { width: 100%; border: 2.5px solid var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 1rem; font-weight: 800; color: var(--ink); background: #f8fafc; }
+
+    .table-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .table-btn { border: 2.5px solid var(--ink); border-radius: 12px; padding: 8px 4px; background: #f8fafc; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 900; font-size: 0.9rem; }
+    .table-btn.active { background: #0ea5e9; color: #ffffff; }
+    .yr-badge { font-size: 0.65rem; font-weight: 900; padding: 1px 5px; border-radius: 6px; background: #e2e8f0; color: #0f172a; }
+    .table-btn.active .yr-badge { background: #fef08a; }
+
+    .chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .chart-row { background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 10px; padding: 6px 10px; font-size: 0.92rem; font-weight: 900; display: flex; justify-content: space-between; }
+
+    /* JUKEBOX */
+    .jukebox-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .track-btn {
       background: #f8fafc;
-      padding: 12px;
-      border-radius: 18px;
-      border: 2px solid #e2e8f0;
-    }
-
-    .stat-tile {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 2.5px solid var(--ink);
       border-radius: 14px;
       padding: 10px;
-    }
-
-    .stat-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #64748b;
-      text-transform: uppercase;
-    }
-
-    .stat-val {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: #0284c7;
-    }
-
-    .summary-btns {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-      flex-wrap: wrap;
-    }
-
-    /* Workshop */
-    .workshop-grid {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .workshop-stage {
-      background: linear-gradient(180deg, #e0f2fe 0%, #f3e8ff 100%);
-      border: 4px solid #7dd3fc;
-      border-radius: 24px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-    }
-
-    .shop-panel {
-      background: #ffffff;
-      border: 4px solid #cbd5e1;
-      border-radius: 24px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .shop-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid #f1f5f9;
-    }
-
-    .shop-tab {
-      border: none;
-      background: #f1f5f9;
-      color: #475569;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 8px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-
-    .shop-tab.active {
-      background: #0ea5e9;
-      color: #ffffff;
-    }
-
-    .shop-items {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-      gap: 10px;
-    }
-
-    .shop-item {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-    }
-
-    .shop-item.equipped {
-      border-color: #22c55e;
-      background: #f0fdf4;
-    }
-
-    .item-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.55rem;
-    }
-
-    .item-name {
-      font-size: 0.82rem;
-      font-weight: 900;
-      color: #1e293b;
-      line-height: 1.2;
-    }
-
-    .item-btn {
-      width: 100%;
-      padding: 7px 8px;
-      font-size: 0.78rem;
-      border-radius: 11px;
-    }
-
-    .equipped-tag {
-      width: 100%;
-      padding: 6px;
-      border-radius: 11px;
-      background: #dcfce7;
-      border: 2px solid #86efac;
-      color: #15803d;
-      font-size: 0.76rem;
-      font-weight: 900;
-    }
-
-    /* Modals (Chart & Parent Settings) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-box {
-      background: #ffffff;
-      border: 4px solid #38bdf8;
-      border-radius: 26px;
-      max-width: 560px;
-      width: 100%;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      animation: popIn 0.2s ease forwards;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 2px solid #f1f5f9;
-      margin-bottom: 12px;
-    }
-
-    .modal-title {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: #0f172a;
-    }
-
-    .modal-body {
-      overflow-y: auto;
-      padding-right: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .chart-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .chart-row {
-      background: #f0f9ff;
-      border: 2px solid #bae6fd;
-      border-radius: 12px;
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 900;
-      font-size: 0.95rem;
-    }
-
-    /* Parent Table Picker Grid */
-    .table-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-    }
-
-    .table-choice-btn {
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 8px 4px;
-      font-family: inherit;
+      text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 2px;
-      transition: all 0.12s ease;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.16);
     }
+    .track-btn.active { background: #dbeafe; border-color: #0284c7; }
+    .track-name { font-size: 0.9rem; font-weight: 900; color: var(--ink); }
+    .track-meta { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
 
-    .table-choice-btn:hover {
-      border-color: #38bdf8;
-      background: #f0f9ff;
+    #confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 200; }
+
+    @media (max-width: 520px) {
+      .hero-card { flex-direction: column-reverse; text-align: center; }
+      .hero-bot-box { width: 145px; height: 128px; }
+      .stage-grid { grid-template-columns: 1fr; }
+      .jukebox-grid { grid-template-columns: 1fr; }
     }
-
-    .table-choice-btn.active {
-      background: #0ea5e9;
-      border-color: #0284c7;
-      color: #ffffff;
-      box-shadow: 0 3px 8px rgba(14, 165, 233, 0.35);
-    }
-
-    .tc-num {
-      font-size: 1.05rem;
-      font-weight: 900;
-    }
-
-    .tc-yr {
-      font-size: 0.65rem;
-      font-weight: 800;
-      opacity: 0.85;
-    }
-
-    .curriculum-box {
-      background: #f0fdf4;
-      border: 2px solid #86efac;
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 0.82rem;
-      color: #14532d;
-      line-height: 1.45;
-    }
-
-    .curriculum-box ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-
-    .curriculum-box li {
-      margin-bottom: 4px;
-    }
-
-    .danger-zone {
-      background: #fff1f2;
-      border: 2px solid #fecdd3;
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* Animations */
-    @keyframes floatBot {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.82); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    @keyframes shakeBox {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      50% { transform: translateX(7px); }
-      75% { transform: translateX(-5px); }
-    }
-
-    .shake {
-      animation: shakeBox 0.35s ease;
-    }
-
-    .confetti {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      pointer-events: none;
-      z-index: 100;
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 820px) {
-      .hero-grid,
-      .arena-grid,
-      .workshop-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-title {
-        font-size: 1.5rem;
-      }
-
-      .equation-row {
-        font-size: 2.2rem;
-      }
-
-      .table-picker-grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .brand-sub {
-        display: none;
-      }
-      .pill-stars {
-        display: none;
-      }
-      .table-picker-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @media (min-width: 600px) {
+      .ws-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
 <body>
+  <canvas id="confetti-layer"></canvas>
 
-  <!-- ==================== TOP HEADER BAR ==================== -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <button type="button" class="brand-btn" data-nav="home">
-        <div class="brand-icon">🤖</div>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand-group" id="brand-home-btn" title="Back to Home">
+        <div class="brand-logo">🤖</div>
         <div>
           <div class="brand-title">Bot Multiplier</div>
-          <div class="brand-sub">UK Primary Maths Workshop</div>
+          <div class="table-badge-pill" id="header-table-badge">2× Table</div>
         </div>
-      </button>
-
-      <div class="header-actions">
-        <div class="pill-stat pill-table" title="Active Times Table">
-          <span>✖️</span>
-          <span id="header-table-label">2× Table</span>
-        </div>
-
-        <div class="pill-stat pill-bolts" title="Bolts earned to spend in the Robot Workshop">
-          <span>🔩</span>
-          <span id="header-bolts">20</span>
-        </div>
-
-        <div class="pill-stat pill-stars" title="Total Stars Earned">
-          <span>⭐</span>
-          <span id="header-stars">0</span>
-        </div>
-
-        <button type="button" id="btn-open-chart" class="btn btn-slate header-btn" title="Open Times Table Helper Chart">
-          <span>📋</span>
-          <span id="btn-chart-text">2× Chart</span>
-        </button>
-
-        <button type="button" id="btn-mute" class="btn btn-slate header-btn" title="Toggle Sound">
-          🔊
-        </button>
-
-        <button type="button" id="btn-open-parent" class="btn btn-slate header-btn" title="Parent Settings & Times Table Switcher">
-          <span>⚙️</span>
-          <span>Parent</span>
-        </button>
       </div>
-    </div>
-  </header>
 
-  <!-- ==================== MAIN VIEWPORT ==================== -->
-  <main class="main-wrap">
+      <div class="header-controls">
+        <div class="pill-bolts" title="Bolts earned">🔩 <span id="header-bolts">20</span></div>
+        <button type="button" class="icon-btn" id="btn-jukebox-open" title="Music Jukebox">🎵 <span id="music-label">Music</span></button>
+        <button type="button" class="icon-btn active" id="btn-sfx-toggle" title="Sound Effects">🔊</button>
+        <button type="button" class="icon-btn" id="btn-chart-open" title="Times Table Chart">📊</button>
+        <button type="button" class="icon-btn" id="btn-parent-open" title="Parent Settings">⚙️ Parent</button>
+      </div>
+    </header>
 
-    <!-- VIEW 1: HOME & 5-STAGE SELECTOR -->
-    <section id="view-home" style="display:flex; flex-direction:column; gap:18px;">
-      
-      <!-- Hero Banner -->
-      <div class="card hero-grid">
-        <div class="bot-showcase">
-          <span class="bot-tag">YOUR BOT</span>
-          <div id="home-robot-box" class="bot-svg-box"></div>
-          <button type="button" data-nav="workshop" class="btn btn-amber" style="width:100%; padding:11px 14px; font-size:0.95rem;">
-            <span>🔧</span> Robot Workshop
+    <!-- VIEW 1: HOME -->
+    <main id="view-home" class="app-view" style="display:flex; flex-direction:column; gap:12px;">
+      <section class="card hero-card">
+        <div class="hero-text">
+          <div class="hero-greeting" id="home-greeting">Hi Champion!</div>
+          <div class="hero-sub" id="home-sub">Power up Sparky on the 2× table!</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; justify-content:inherit;">
+            <button type="button" class="btn btn-purple" id="btn-open-workshop">🔧 Workshop</button>
+            <button type="button" class="btn btn-amber" id="btn-home-jukebox">🎶 <span id="home-track-name">Sunny Bot</span></button>
+          </div>
+        </div>
+        <div class="hero-bot-box" id="home-bot-preview" title="Tap to customise your robot!"></div>
+      </section>
+
+      <section class="stage-grid" id="stage-grid"></section>
+    </main>
+
+    <!-- VIEW 2: QUIZ -->
+    <main id="view-quiz" class="app-view hidden" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="quiz-topbar">
+          <button type="button" class="icon-btn" id="btn-quiz-back">← Home</button>
+          <div id="quiz-stage-title" style="font-size:0.95rem; font-weight:900;">Stage 1</div>
+          <div id="quiz-timer-pill" class="timer-pill hidden">⏱ 60s</div>
+        </div>
+
+        <div class="progress-track" id="quiz-progress-track">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div class="quiz-stats-row">
+          <span id="quiz-q-counter">Q 1 / 10</span>
+          <span class="streak-pill" id="quiz-streak-pill">🔥 Streak: 0</span>
+        </div>
+
+        <div class="question-box">
+          <div class="question-label" id="quiz-q-label">Solve the sum</div>
+          <div class="question-text" id="quiz-q-text">2 × 4 = ?</div>
+          <div class="answer-display" id="quiz-answer-display">?</div>
+          <div class="feedback-banner" id="quiz-feedback"></div>
+
+          <!-- Hidden until first wrong answer -->
+          <button type="button" class="btn btn-amber hidden" id="btn-bot-hint" style="padding:7px 14px; font-size:0.86rem;">
+            🤖 Bot Hint (Half Bolts)
           </button>
-        </div>
 
-        <div>
-          <div class="hero-badge" id="home-curriculum-badge">🇬🇧 UK Year 2 Mastery • 2 Times Table</div>
-          <h1 class="hero-title" id="home-hero-title">
-            Power Up Your Bot with the <span>2 Times Table!</span>
-          </h1>
-          <p class="hero-desc">
-            Step through 5 training stages—starting with counting equal groups and building up to turbo recall, doubling, and division. Earn <strong>Bolts 🔩</strong> to upgrade your robot!
-          </p>
-
-          <div class="mode-switch-bar">
-            <span style="font-size:0.85rem; font-weight:800; color:#64748b;">Answer Style:</span>
-            <div class="segmented">
-              <button type="button" class="seg-btn active" id="pref-keypad" data-input-mode="keypad">🔢 Number Pad</button>
-              <button type="button" class="seg-btn" id="pref-choices" data-input-mode="choices">🎯 4 Choices</button>
-            </div>
+          <div id="hint-panel" class="hint-panel hidden">
+            <div class="hint-text" id="hint-text"></div>
+            <div class="hint-groups" id="hint-groups"></div>
           </div>
         </div>
+
+        <div class="mode-switch-row">
+          <span style="font-size:0.78rem; font-weight:800; color:#475569;">Input Mode:</span>
+          <button type="button" class="icon-btn" id="btn-toggle-input-mode">🎯 Switch to 4 Choices</button>
+        </div>
+
+        <div id="input-keypad" class="keypad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-clear" data-key="clear">C</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-clear" data-key="back">⌫</button>
+          <button type="button" class="key-btn key-submit" id="btn-keypad-submit">✅ Check Answer</button>
+        </div>
+
+        <div id="input-choices" class="choices-grid hidden"></div>
       </div>
+    </main>
 
-      <!-- 5 Gentle Progression Stages -->
-      <div>
-        <div class="stages-header">
-          <h2 class="stages-title" id="stages-section-title">Training Stages — 2× Table</h2>
-          <span style="font-size:0.8rem; font-weight:800; color:#0284c7;">Complete stages in order or jump in anytime!</span>
-        </div>
-        <div id="stages-grid" class="stages-grid"></div>
-      </div>
-
-    </section>
-
-    <!-- VIEW 2: ACTIVE GAMEPLAY ARENA -->
-    <section id="view-game" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
-      
-      <div class="game-top-bar">
-        <button type="button" data-nav="home" class="btn btn-slate" style="padding:8px 14px; font-size:0.85rem;">
-          ⬅️ Stages
-        </button>
-
-        <div class="progress-wrap">
-          <div class="progress-labels">
-            <span id="game-stage-label">Stage 1</span>
-            <span id="game-q-counter">Question 1 / 10</span>
-          </div>
-          <div class="progress-track">
-            <div id="game-progress-bar" class="progress-fill" style="width:10%;"></div>
-          </div>
-        </div>
-
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div class="pill-stat" style="background:#ffedd5; border:2px solid #fdba74; color:#9a3412;">
-            <span>🔥</span>
-            <span id="game-streak">0</span>
-          </div>
-          <button type="button" id="btn-toggle-mode-ingame" class="btn btn-slate" style="padding:8px 12px; font-size:0.85rem;" title="Switch between Number Pad and 4 Choices">
-            <span id="in-game-mode-icon">🎯</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="arena-grid">
-        <!-- Question Display -->
-        <div id="question-card" class="question-box">
-          <div class="q-header">
-            <span id="question-type-badge" class="q-badge">Equal Groups</span>
-            <button type="button" id="btn-hint-array" class="hint-btn">💡 Show Groups</button>
-          </div>
-
-          <div id="visual-array-area" class="visual-groups"></div>
-
-          <div id="equation-display" class="equation-row"></div>
-
-          <div id="feedback-banner" class="feedback-bar">
-            Type or tap your answer!
-          </div>
-        </div>
-
-        <!-- Input Controls -->
-        <div class="controls-box">
-          <div id="controls-keypad" class="keypad-grid">
-            <button type="button" data-digit="1" class="btn btn-slate key-btn">1</button>
-            <button type="button" data-digit="2" class="btn btn-slate key-btn">2</button>
-            <button type="button" data-digit="3" class="btn btn-slate key-btn">3</button>
-            <button type="button" data-digit="4" class="btn btn-slate key-btn">4</button>
-            <button type="button" data-digit="5" class="btn btn-slate key-btn">5</button>
-            <button type="button" data-digit="6" class="btn btn-slate key-btn">6</button>
-            <button type="button" data-digit="7" class="btn btn-slate key-btn">7</button>
-            <button type="button" data-digit="8" class="btn btn-slate key-btn">8</button>
-            <button type="button" data-digit="9" class="btn btn-slate key-btn">9</button>
-            <button type="button" id="btn-keypad-back" class="btn btn-rose key-btn" title="Delete">⌫</button>
-            <button type="button" data-digit="0" class="btn btn-slate key-btn">0</button>
-            <button type="button" id="btn-submit-keypad" class="btn btn-green key-btn">GO!</button>
-          </div>
-
-          <div id="controls-choices" class="choices-grid hidden"></div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- VIEW 3: ROUND COMPLETE SUMMARY -->
-    <section id="view-summary" class="hidden">
-      <div class="summary-card">
-        <div class="hero-badge" style="background:#fef3c7; border-color:#fcd34d; color:#92400e; margin:0;">
-          Stage Complete!
-        </div>
-
-        <div id="summary-robot" class="bot-svg-box" style="width:140px; height:155px;"></div>
-
-        <h2 id="summary-headline" style="font-size:1.75rem; font-weight:900; color:#0f172a;">
-          Super Bot Power!
-        </h2>
-
-        <div id="summary-stars" style="font-size:2.4rem; letter-spacing:4px;">⭐⭐⭐</div>
+    <!-- VIEW 3: SUMMARY -->
+    <main id="view-summary" class="app-view hidden">
+      <div class="card summary-card">
+        <div style="font-size:1.45rem; font-weight:900;" id="summary-heading">Awesome Work!</div>
+        <div class="summary-stars" id="summary-stars">⭐⭐⭐</div>
+        <div id="summary-bot-preview" style="width:155px; height:138px;"></div>
 
         <div class="summary-stats">
           <div class="stat-tile">
-            <div class="stat-label">Score</div>
-            <div id="summary-score" class="stat-val">10 / 10</div>
+            <div class="stat-val" id="summary-score">10/10</div>
+            <div class="stat-lbl">Score</div>
           </div>
           <div class="stat-tile">
-            <div class="stat-label">Bolts Earned</div>
-            <div id="summary-bolts" class="stat-val" style="color:#d97706;">+25 🔩</div>
+            <div class="stat-val" id="summary-bolts">+25 🔩</div>
+            <div class="stat-lbl">Bolts Earned</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="summary-streak">🔥 5</div>
+            <div class="stat-lbl">Best Streak</div>
           </div>
         </div>
 
-        <div class="summary-btns">
-          <button type="button" id="btn-next-stage" class="btn btn-blue" style="flex:1; padding:13px 16px; font-size:0.95rem;">
-            ⏭️ Next Stage
-          </button>
-          <button type="button" id="btn-play-again" class="btn btn-green" style="flex:1; padding:13px 16px; font-size:0.95rem;">
-            🔄 Play Again
-          </button>
-          <button type="button" data-nav="workshop" class="btn btn-amber" style="flex:1; padding:13px 16px; font-size:0.95rem;">
-            🔧 Workshop
-          </button>
-          <button type="button" data-nav="home" class="btn btn-slate" style="padding:13px 16px; font-size:0.95rem;">
-            🏠 Home
-          </button>
+        <div id="summary-bonus-note" style="font-size:0.88rem; font-weight:900; color:#b45309;"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; width:100%;">
+          <button type="button" class="btn btn-green" id="btn-summary-replay">🔄 Play Again</button>
+          <button type="button" class="btn btn-sky" id="btn-summary-home">🏠 Stages</button>
+          <button type="button" class="btn btn-purple" id="btn-summary-workshop">🔧 Workshop</button>
         </div>
       </div>
-    </section>
+    </main>
 
-    <!-- VIEW 4: EXPANDED ROBOT BUILDER WORKSHOP -->
-    <section id="view-workshop" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
-      
-      <div class="card" style="padding:14px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <button type="button" data-nav="home" class="btn btn-slate" style="padding:8px 14px; font-size:0.85rem;">
-            ⬅️ Back
-          </button>
-          <div>
-            <h2 style="font-size:1.3rem; font-weight:900; color:#0f172a;">Robot Customiser Workshop</h2>
-            <p style="font-size:0.82rem; font-weight:700; color:#64748b;">Spend your Bolts 🔩 to unlock new chassis, toppers, visors, arms &amp; paint!</p>
-          </div>
+    <!-- VIEW 4: WORKSHOP -->
+    <main id="view-workshop" class="app-view hidden">
+      <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="icon-btn" id="btn-ws-back">← Home</button>
+          <div style="font-size:1.1rem; font-weight:900;">🔧 Robot Workshop</div>
+          <div class="pill-bolts">🔩 <span id="ws-bolts">20</span></div>
         </div>
-        <div class="pill-stat pill-bolts" style="font-size:1.15rem; padding:8px 16px;">
-          <span>🔩</span>
-          <span id="workshop-bolts">20</span>
+
+        <div class="workshop-preview" id="ws-bot-preview"></div>
+        <div class="ws-tabs" id="ws-tabs"></div>
+        <div class="ws-grid" id="ws-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: WELCOME SETUP -->
+  <div id="welcome-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center; border-color:#0284c7;">
+      <div style="font-size:2.4rem;">🤖</div>
+      <div style="font-size:1.35rem; font-weight:900;">Welcome to Bot Multiplier!</div>
+      <p style="font-size:0.9rem; font-weight:700; color:#475569;">
+        Tell us your name and give your robot buddy a name to put on its tummy!
+      </p>
+      <div style="text-align:left; display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="field-label" for="welcome-player-input">Player's Name</label>
+          <input type="text" id="welcome-player-input" class="text-input" maxlength="16" placeholder="e.g. Willow" />
+        </div>
+        <div>
+          <label class="field-label" for="welcome-bot-input">Robot's Name</label>
+          <input type="text" id="welcome-bot-input" class="text-input" maxlength="14" placeholder="e.g. Sparky" />
         </div>
       </div>
+      <button type="button" class="btn btn-green" id="btn-welcome-start" style="width:100%; padding:13px; font-size:1.05rem;">🚀 Start Playing!</button>
+      <button type="button" class="btn btn-slate" id="btn-welcome-skip" style="width:100%; padding:8px; font-size:0.85rem;">Skip for now</button>
+    </div>
+  </div>
 
-      <div class="workshop-grid">
-        <div class="workshop-stage">
-          <div class="bot-tag" style="position:static;">LIVE BOT PREVIEW</div>
-          <div id="workshop-robot-preview" class="bot-svg-box" style="width:205px; height:225px;"></div>
-          <p style="font-size:0.82rem; font-weight:700; color:#475569;">
-            Play more stages to earn extra Bolts for rare robot upgrades!
-          </p>
-        </div>
-
-        <div class="shop-panel">
-          <div class="shop-tabs">
-            <button type="button" class="shop-tab active" data-shop-cat="color" id="tab-color">🎨 Paint (8)</button>
-            <button type="button" class="shop-tab" data-shop-cat="body" id="tab-body">🤖 Chassis (6)</button>
-            <button type="button" class="shop-tab" data-shop-cat="hat" id="tab-hat">👑 Toppers (6)</button>
-            <button type="button" class="shop-tab" data-shop-cat="eyes" id="tab-eyes">🕶️ Visors (6)</button>
-            <button type="button" class="shop-tab" data-shop-cat="arms" id="tab-arms">🚀 Arms &amp; Gear (6)</button>
-          </div>
-
-          <div id="shop-items-grid" class="shop-items"></div>
-        </div>
+  <!-- MODAL 2: 8-TRACK JUKEBOX -->
+  <div id="jukebox-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">🎵 Bot Jukebox (8 Tracks)</div>
+        <button type="button" class="icon-btn" id="btn-jukebox-close">✕</button>
       </div>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button type="button" class="btn btn-green" id="btn-jukebox-play" style="flex:1;">▶ Play Music</button>
+        <button type="button" class="btn btn-amber" id="btn-jukebox-next" style="flex:1;">⏭ Next Track</button>
+      </div>
+      <div class="jukebox-grid" id="jukebox-grid"></div>
+    </div>
+  </div>
 
-    </section>
-
-  </main>
-
-  <!-- ==================== MODAL 1: TIMES TABLE HELPER CHART ==================== -->
+  <!-- MODAL 3: TIMES TABLE CHART -->
   <div id="chart-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title" id="chart-modal-title">📋 2 Times Table Helper</div>
-        <button type="button" data-close-chart class="btn btn-rose" style="width:36px; height:36px; border-radius:10px;">✕</button>
+        <div class="modal-title" id="chart-modal-title">📊 2× Table (1 to 20)</div>
+        <button type="button" class="icon-btn" id="btn-chart-close">✕</button>
       </div>
-      <div class="modal-body">
-        <p id="chart-skip-text" style="font-size:0.88rem; font-weight:800; color:#0284c7;">
-          Count in steps of 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24!
-        </p>
-        <div id="chart-grid" class="chart-grid"></div>
-        <button type="button" data-close-chart class="btn btn-blue" style="width:100%; padding:12px; font-size:0.95rem;">
-          Got it! Back to Game
-        </button>
-      </div>
+      <div class="chart-grid" id="chart-grid"></div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: PARENT SETTINGS & CURRICULUM ==================== -->
+  <!-- MODAL 4: PARENT SETTINGS -->
   <div id="parent-modal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width:620px; border-color:#94a3b8;">
+    <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title">⚙️ Parent Settings &amp; UK Curriculum</div>
-        <button type="button" data-close-parent class="btn btn-slate" style="width:36px; height:36px; border-radius:10px;">✕</button>
+        <div class="modal-title">⚙️ Parent Settings</div>
+        <button type="button" class="icon-btn" id="btn-parent-close">✕</button>
       </div>
-      <div class="modal-body">
-        
-        <!-- 1x to 10x Times Table Selector -->
+
+      <div>
+        <div class="field-label">Select Times Table (UK Curriculum Year Badges)</div>
+        <div class="table-grid" id="parent-table-grid"></div>
+        <div style="font-size:0.75rem; font-weight:700; color:#475569; margin-top:6px;">
+          Y2: 2×, 5×, 10× • Y3: 3×, 4×, 8× • Y4: 6×, 7×, 9× (practice up to ×20!)
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; border-top:2px solid #e2e8f0; padding-top:10px;">
         <div>
-          <div style="font-size:0.92rem; font-weight:900; color:#0f172a; margin-bottom:4px;">
-            1. Choose Active Times Table (1× to 10×)
-          </div>
-          <p style="font-size:0.8rem; font-weight:600; color:#64748b; margin-bottom:10px;">
-            Progress &amp; stars are saved separately for each times table so your child can switch anytime.
-          </p>
-          <div id="parent-table-grid" class="table-picker-grid"></div>
+          <label class="field-label" for="parent-player-input">Player's Name</label>
+          <input type="text" id="parent-player-input" class="text-input" maxlength="16" />
         </div>
-
-        <!-- UK National Curriculum Alignment Guide -->
-        <div class="curriculum-box">
-          <div style="font-weight:900; font-size:0.88rem; color:#166534;">
-            🇬🇧 How Bot Multiplier Follows the UK National Curriculum
-          </div>
-          <ul>
-            <li><strong>Year 1:</strong> Count in multiples of 2s, 5s &amp; 10s, and recall doubles &amp; halves up to 10 (Stages 1 &amp; 3).</li>
-            <li><strong>Year 2:</strong> Recall and use multiplication and division facts for the <strong>2, 5, and 10</strong> times tables up to 12×, recognise odd/even numbers, and use commutativity (<code>a × b = b × a</code>).</li>
-            <li><strong>Year 3:</strong> Recall and use multiplication and division facts for the <strong>3, 4, and 8</strong> times tables.</li>
-            <li><strong>Year 4 (MTC Prep):</strong> Fluent recall of all tables up to <strong>12 × N</strong> (including 6×, 7×, 9×) and solving missing-number problems.</li>
-          </ul>
+        <div>
+          <label class="field-label" for="parent-bot-input">Robot's Name</label>
+          <input type="text" id="parent-bot-input" class="text-input" maxlength="14" />
         </div>
+        <button type="button" class="btn btn-sky" id="btn-parent-save-names">💾 Save Names</button>
+      </div>
 
-        <!-- Reset Progress Zone -->
-        <div class="danger-zone">
-          <div style="font-weight:900; font-size:0.88rem; color:#9f1239;">
-            🗑️ Reset Game Progress
-          </div>
-          <p style="font-size:0.8rem; font-weight:600; color:#881337;">
-            Finished testing? Reset all earned Bolts, Stars, Stage Scores, and Unlocked Robot Parts back to a fresh starter profile (20 bolts).
-          </p>
-          <div id="reset-confirm-row" style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="btn-arm-reset" class="btn btn-rose" style="padding:10px 14px; font-size:0.85rem;">
-              Reset All Progress...
-            </button>
-          </div>
-          <div id="reset-final-row" class="hidden" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:0.8rem; font-weight:900; color:#be123c;">Are you sure?</span>
-            <button type="button" id="btn-confirm-reset" class="btn btn-rose" style="padding:9px 14px; font-size:0.82rem;">
-              Yes, Wipe Everything
-            </button>
-            <button type="button" id="btn-cancel-reset" class="btn btn-slate" style="padding:9px 14px; font-size:0.82rem;">
-              Cancel
-            </button>
-          </div>
-          <div id="reset-done-msg" class="hidden" style="font-size:0.82rem; font-weight:900; color:#15803d;">
-            ✅ Progress wiped! Ready for a brand-new player.
-          </div>
+      <div style="border-top:2px solid #e2e8f0; padding-top:10px; display:flex; flex-direction:column; gap:8px;">
+        <div class="field-label">Danger Zone</div>
+        <div id="reset-step-1">
+          <button type="button" class="btn btn-red" id="btn-reset-ask" style="width:100%;">🗑️ Reset All Progress</button>
         </div>
-
+        <div id="reset-step-2" class="hidden" style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-red" id="btn-reset-confirm" style="flex:1;">Confirm Wipe</button>
+          <button type="button" class="btn btn-slate" id="btn-reset-cancel" style="flex:1;">Cancel</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== SELF-CONTAINED GAME SCRIPT ==================== -->
   <script>
     (function () {
       'use strict';
 
-      /* =========================================================================
-         0. DYNAMIC PWA ICON & STANDALONE MANIFEST GENERATOR
-         ========================================================================= */
-      function setupPWAHomeScreen() {
+      /* -------------------------------------------------
+         1. PWA MANIFEST & HIGH-RES ICON
+         ------------------------------------------------- */
+      function initPWA() {
         try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 512;
-          canvas.height = 512;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
+          var canvas = document.createElement('canvas');
+          canvas.width = 192;
+          canvas.height = 192;
+          var ctx = canvas.getContext('2d');
+          if (ctx) {
+            var grad = ctx.createLinearGradient(0, 0, 192, 192);
+            grad.addColorStop(0, '#0284c7');
+            grad.addColorStop(1, '#38bdf8');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 192, 192);
 
-          // Blue-to-indigo gradient background
-          const grad = ctx.createLinearGradient(0, 0, 512, 512);
-          grad.addColorStop(0, '#0ea5e9');
-          grad.addColorStop(1, '#4f46e5');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 512, 512);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(91, 24, 10, 26);
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.arc(96, 22, 11, 0, Math.PI * 2);
+            ctx.fill();
 
-          // Antenna
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 22;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(256, 115);
-          ctx.lineTo(256, 56);
-          ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(38, 50, 116, 98, 26);
+            else ctx.rect(38, 50, 116, 98);
+            ctx.fill();
+            ctx.stroke();
 
-          ctx.fillStyle = '#facc15';
-          ctx.beginPath();
-          ctx.arc(256, 48, 24, 0, Math.PI * 2);
-          ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(72, 92, 12, 0, Math.PI * 2);
+            ctx.arc(120, 92, 12, 0, Math.PI * 2);
+            ctx.fill();
 
-          // Robot Head
-          ctx.fillStyle = '#38bdf8';
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 16;
-          ctx.beginPath();
-          ctx.roundRect(106, 115, 300, 210, 64);
-          ctx.fill();
-          ctx.stroke();
+            ctx.fillStyle = '#4ade80';
+            ctx.fillRect(68, 120, 56, 12);
 
-          // Visor Screen
-          ctx.fillStyle = '#0f172a';
-          ctx.beginPath();
-          ctx.roundRect(142, 152, 228, 136, 36);
-          ctx.fill();
+            var pngUrl = canvas.toDataURL('image/png');
+            var touchIcon = document.createElement('link');
+            touchIcon.rel = 'apple-touch-icon';
+            touchIcon.href = pngUrl;
+            document.head.appendChild(touchIcon);
 
-          // Eyes
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(204, 210, 28, 0, Math.PI * 2);
-          ctx.arc(308, 210, 28, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#0f172a';
-          ctx.beginPath();
-          ctx.arc(208, 210, 14, 0, Math.PI * 2);
-          ctx.arc(312, 210, 14, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Smile
-          ctx.strokeStyle = '#4ade80';
-          ctx.lineWidth = 14;
-          ctx.beginPath();
-          ctx.arc(256, 232, 34, 0.15 * Math.PI, 0.85 * Math.PI);
-          ctx.stroke();
-
-          // Chest Badge
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.roundRect(136, 348, 240, 112, 36);
-          ctx.fill();
-
-          ctx.fillStyle = '#0284c7';
-          ctx.font = '900 68px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('2× BOT', 256, 406);
-
-          const pngDataUrl = canvas.toDataURL('image/png');
-
-          // Attach Apple Touch Icon & Standard Icon
-          const appleLink = document.createElement('link');
-          appleLink.rel = 'apple-touch-icon';
-          appleLink.href = pngDataUrl;
-          document.head.appendChild(appleLink);
-
-          const iconLink = document.createElement('link');
-          iconLink.rel = 'icon';
-          iconLink.type = 'image/png';
-          iconLink.href = pngDataUrl;
-          document.head.appendChild(iconLink);
-
-          // Attach Blob Web App Manifest for Standalone Mode
-          if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
-            const manifest = {
+            var manifestObj = {
               name: 'Bot Multiplier',
-              short_name: 'Bot Multiplier',
-              description: 'UK Primary Maths Times Tables & Robot Workshop Game',
-              start_url: './',
+              short_name: 'BotMult',
+              start_url: '.',
               display: 'standalone',
-              background_color: '#f0f9ff',
+              background_color: '#e0f2fe',
               theme_color: '#0284c7',
-              icons: [
-                {
-                  src: pngDataUrl,
-                  sizes: '512x512',
-                  type: 'image/png',
-                  purpose: 'any maskable'
-                }
-              ]
+              icons: [{ src: pngUrl, sizes: '192x192', type: 'image/png' }]
             };
-            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-            const manifestLink = document.createElement('link');
+            var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+            var manifestLink = document.createElement('link');
             manifestLink.rel = 'manifest';
             manifestLink.href = URL.createObjectURL(blob);
             document.head.appendChild(manifestLink);
@@ -1541,1186 +727,975 @@
         } catch (e) {}
       }
 
-      /* =========================================================================
-         1. SAFE WEB AUDIO SYNTHESIZER (NO EXTERNAL SOUND FILES)
-         ========================================================================= */
-      const SoundFX = {
-        ctx: null,
-        muted: false,
+      /* -------------------------------------------------
+         2. CONSTANTS & 40-ITEM WORKSHOP CATALOGUE
+         ------------------------------------------------- */
+      var STORAGE_KEY = 'bot_multiplier_pwa_v5';
 
-        init() {
-          try {
-            if (!this.ctx) {
-              const AudioCtx = window.AudioContext || window.webkitAudioContext;
-              if (AudioCtx) this.ctx = new AudioCtx();
-            }
-            if (this.ctx && this.ctx.state === 'suspended') {
-              this.ctx.resume().catch(function () {});
-            }
-          } catch (e) {
-            this.ctx = null;
-          }
-        },
-
-        tone(freq, type, dur, delay, vol) {
-          if (this.muted) return;
-          try {
-            this.init();
-            if (!this.ctx) return;
-            const d = delay || 0;
-            const v = vol || 0.14;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = type || 'sine';
-            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + d);
-            gain.gain.setValueAtTime(v, this.ctx.currentTime + d);
-            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + d + dur);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(this.ctx.currentTime + d);
-            osc.stop(this.ctx.currentTime + d + dur);
-          } catch (e) {}
-        },
-
-        click() {
-          this.tone(540, 'sine', 0.055, 0, 0.09);
-        },
-
-        correct() {
-          this.tone(523.25, 'triangle', 0.11, 0, 0.16);
-          this.tone(659.25, 'triangle', 0.11, 0.08, 0.16);
-          this.tone(783.99, 'triangle', 0.2, 0.16, 0.18);
-        },
-
-        wrong() {
-          this.tone(245, 'sine', 0.15, 0, 0.14);
-          this.tone(195, 'sine', 0.2, 0.11, 0.14);
-        },
-
-        unlock() {
-          this.tone(587.33, 'sine', 0.1, 0, 0.16);
-          this.tone(783.99, 'sine', 0.1, 0.09, 0.16);
-          this.tone(1046.5, 'triangle', 0.28, 0.18, 0.2);
-        },
-
-        winRound() {
-          const notes = [523.25, 659.25, 783.99, 1046.5];
-          const self = this;
-          notes.forEach(function (n, idx) {
-            self.tone(n, 'triangle', 0.17, idx * 0.1, 0.18);
-          });
-        }
+      var YEAR_BADGES = {
+        1: 'Y1', 2: 'Y2', 3: 'Y3', 4: 'Y3', 5: 'Y2',
+        6: 'Y4', 7: 'Y4', 8: 'Y3', 9: 'Y4', 10: 'Y2'
       };
 
-      /* =========================================================================
-         2. UK CURRICULUM METADATA FOR TABLES 1x TO 10x
-         ========================================================================= */
-      const TABLE_META = {
-        1:  { year: 'Year 1/2', tag: 'Y1/Y2', desc: '1× Table (Counting in 1s)' },
-        2:  { year: 'Year 2',   tag: 'Y2',    desc: '2× Table (Doubles & Pairs)' },
-        3:  { year: 'Year 3',   tag: 'Y3',    desc: '3× Table (Lower KS2)' },
-        4:  { year: 'Year 3',   tag: 'Y3',    desc: '4× Table (Double the 2×)' },
-        5:  { year: 'Year 2',   tag: 'Y2',    desc: '5× Table (Hands & Clocks)' },
-        6:  { year: 'Year 4',   tag: 'Y4',    desc: '6× Table (Double the 3×)' },
-        7:  { year: 'Year 4',   tag: 'Y4',    desc: '7× Table (KS2 Mastery)' },
-        8:  { year: 'Year 3',   tag: 'Y3',    desc: '8× Table (Double the 4×)' },
-        9:  { year: 'Year 4',   tag: 'Y4',    desc: '9× Table (KS2 Mastery)' },
-        10: { year: 'Year 2',   tag: 'Y2',    desc: '10× Table (Tens & Place Value)' }
+      var SHOP_CATEGORIES = [
+        { id: 'paint', label: '🎨 Paint' },
+        { id: 'chassis', label: '🤖 Body' },
+        { id: 'topper', label: '👑 Topper' },
+        { id: 'visor', label: '👀 Visor' },
+        { id: 'arms', label: '🚀 Arms' },
+        { id: 'feet', label: '🥾 Feet' }
+      ];
+
+      var SHOP_ITEMS = {
+        paint: [
+          { id: 'paint_sky', name: 'Sky Blue', cost: 0, color: '#38bdf8', dark: '#0284c7' },
+          { id: 'paint_gold', name: 'Sunshine Gold', cost: 15, color: '#facc15', dark: '#ca8a04' },
+          { id: 'paint_mint', name: 'Mint Green', cost: 15, color: '#4ade80', dark: '#16a34a' },
+          { id: 'paint_pink', name: 'Bubblegum', cost: 20, color: '#f472b6', dark: '#db2777' },
+          { id: 'paint_red', name: 'Lava Red', cost: 20, color: '#f87171', dark: '#dc2626' },
+          { id: 'paint_purple', name: 'Cyber Purple', cost: 25, color: '#c084fc', dark: '#7e22ce' },
+          { id: 'paint_orange', name: 'Tangerine', cost: 25, color: '#fb923c', dark: '#ea580c' },
+          { id: 'paint_teal', name: 'Ocean Teal', cost: 30, color: '#2dd4bf', dark: '#0f766e' },
+          { id: 'paint_silver', name: 'Chrome Silver', cost: 35, color: '#cbd5e1', dark: '#64748b' },
+          { id: 'paint_stealth', name: 'Stealth Dark', cost: 40, color: '#475569', dark: '#0f172a' }
+        ],
+        chassis: [
+          { id: 'body_box', name: 'Classic Box', cost: 0, icon: '⬜' },
+          { id: 'body_round', name: 'Bubble Pod', cost: 20, icon: '⚪' },
+          { id: 'body_tank', name: 'Heavy Tank', cost: 25, icon: '🛡️' },
+          { id: 'body_retro', name: 'Retro CRT', cost: 30, icon: '📺' },
+          { id: 'body_rocket', name: 'Rocket Hull', cost: 35, icon: '🚀' },
+          { id: 'body_ninja', name: 'Ninja Frame', cost: 40, icon: '🥷' }
+        ],
+        topper: [
+          { id: 'top_antenna', name: 'Bolt Antenna', cost: 0, icon: '📡' },
+          { id: 'top_crown', name: 'Gold Crown', cost: 25, icon: '👑' },
+          { id: 'top_unicorn', name: 'Unicorn Horn', cost: 30, icon: '🦄' },
+          { id: 'top_wizard', name: 'Wizard Hat', cost: 35, icon: '🧙' },
+          { id: 'top_fins', name: 'Rocket Fins', cost: 35, icon: '🔥' },
+          { id: 'top_dish', name: 'Star Dish', cost: 40, icon: '🛰️' }
+        ],
+        visor: [
+          { id: 'visor_led', name: 'Happy LEDs', cost: 0, icon: '🙂' },
+          { id: 'visor_shades', name: 'Cool Shades', cost: 20, icon: '😎' },
+          { id: 'visor_cyber', name: 'Cyber Visor', cost: 25, icon: '🤖' },
+          { id: 'visor_hearts', name: 'Heart Eyes', cost: 30, icon: '😍' },
+          { id: 'visor_pirate', name: 'Pirate Patch', cost: 30, icon: '🏴‍☠️' },
+          { id: 'visor_stars', name: 'Star Eyes', cost: 35, icon: '🤩' }
+        ],
+        arms: [
+          { id: 'arms_claws', name: 'Classic Claws', cost: 0, icon: '🦾' },
+          { id: 'arms_jetpack', name: 'Twin Jets', cost: 25, icon: '🔥' },
+          { id: 'arms_lasers', name: 'Laser Cannons', cost: 30, icon: '⚡' },
+          { id: 'arms_wand', name: 'Magic Wand', cost: 35, icon: '🪄' },
+          { id: 'arms_shield', name: 'Hero Shield', cost: 35, icon: '🛡️' },
+          { id: 'arms_wings', name: 'Giant Wings', cost: 45, icon: '🪽' }
+        ],
+        feet: [
+          { id: 'feet_boots', name: 'Classic Boots', cost: 0, icon: '🥾' },
+          { id: 'feet_wheels', name: 'Speed Wheels', cost: 20, icon: '🛞' },
+          { id: 'feet_springs', name: 'Jump Springs', cost: 25, icon: '🌀' },
+          { id: 'feet_rockets', name: 'Hover Jets', cost: 35, icon: '🔥' },
+          { id: 'feet_skates', name: 'Roller Skates', cost: 35, icon: '🛼' },
+          { id: 'feet_treads', name: 'Tank Treads', cost: 40, icon: '⛓️' }
+        ]
       };
 
-      /* =========================================================================
-         3. PERSISTENT STATE (PER-TABLE PROGRESS + ROBOT GEAR)
-         ========================================================================= */
-      const STORAGE_KEY = 'bot_multiplier_uk_v2';
-
-      const DEFAULT_STATE = {
-        activeTable: 2,
-        bolts: 20,
-        stars: 0,
-        inputMode: 'keypad',
-        tableProgress: {},
-        unlockedItems: ['color_sky', 'body_box', 'hat_antenna', 'eyes_happy', 'arms_claws'],
-        equipped: {
-          color: 'color_sky',
-          body: 'body_box',
-          hat: 'hat_antenna',
-          eyes: 'eyes_happy',
-          arms: 'arms_claws'
-        }
-      };
-
-      function cloneDefault() {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      }
-
-      function ensureTableRecord(state, tbl) {
-        const key = String(tbl);
-        if (!state.tableProgress[key]) {
-          state.tableProgress[key] = {
-            best: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
-            stars: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
-          };
-        }
-        return state.tableProgress[key];
+      /* -------------------------------------------------
+         3. STATE MANAGEMENT
+         ------------------------------------------------- */
+      function getDefaultState() {
+        return {
+          setupComplete: false,
+          playerName: 'Champion',
+          botName: 'Sparky',
+          activeTable: 2,
+          bolts: 20,
+          sfxOn: true,
+          musicTrack: 0,
+          inputMode: 'keypad',
+          unlocked: ['paint_sky', 'body_box', 'top_antenna', 'visor_led', 'arms_claws', 'feet_boots'],
+          equipped: {
+            paint: 'paint_sky',
+            chassis: 'body_box',
+            topper: 'top_antenna',
+            visor: 'visor_led',
+            arms: 'arms_claws',
+            feet: 'feet_boots'
+          },
+          tables: {}
+        };
       }
 
       function loadState() {
         try {
-          if (typeof window.localStorage === 'undefined') return cloneDefault();
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return cloneDefault();
-          const p = JSON.parse(raw);
-          const s = cloneDefault();
-          if (typeof p.activeTable === 'number' && p.activeTable >= 1 && p.activeTable <= 10) {
-            s.activeTable = p.activeTable;
-          }
-          if (typeof p.bolts === 'number') s.bolts = p.bolts;
-          if (typeof p.stars === 'number') s.stars = p.stars;
-          if (p.inputMode === 'choices') s.inputMode = 'choices';
-          if (p.tableProgress && typeof p.tableProgress === 'object') {
-            s.tableProgress = p.tableProgress;
-          }
-          if (Array.isArray(p.unlockedItems)) s.unlockedItems = p.unlockedItems;
-          if (p.equipped && typeof p.equipped === 'object') {
-            s.equipped = Object.assign({}, s.equipped, p.equipped);
-          }
-          ensureTableRecord(s, s.activeTable);
-          return s;
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          var parsed = JSON.parse(raw);
+          var def = getDefaultState();
+          return {
+            setupComplete: !!parsed.setupComplete,
+            playerName: parsed.playerName || def.playerName,
+            botName: parsed.botName || def.botName,
+            activeTable: (parsed.activeTable >= 1 && parsed.activeTable <= 10) ? parsed.activeTable : 2,
+            bolts: typeof parsed.bolts === 'number' ? parsed.bolts : 20,
+            sfxOn: parsed.sfxOn !== false,
+            musicTrack: typeof parsed.musicTrack === 'number' ? parsed.musicTrack : 0,
+            inputMode: parsed.inputMode === 'choices' ? 'choices' : 'keypad',
+            unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked : def.unlocked,
+            equipped: Object.assign({}, def.equipped, parsed.equipped || {}),
+            tables: parsed.tables && typeof parsed.tables === 'object' ? parsed.tables : {}
+          };
         } catch (e) {
-          return cloneDefault();
+          return getDefaultState();
         }
       }
-
-      let gameState = loadState();
-      ensureTableRecord(gameState, gameState.activeTable);
 
       function saveState() {
-        try {
-          if (typeof window.localStorage !== 'undefined') {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
-          }
-        } catch (e) {}
-        refreshAllUI();
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
-      /* =========================================================================
-         4. EXPANDED ROBOT WORKSHOP CATALOG (32 ITEMS ACROSS 5 CATEGORIES)
-         ========================================================================= */
-      const SHOP_ITEMS = [
-        // 1. Paint Colours (8)
-        { id: 'color_sky',    category: 'color', name: 'Sky Blue',      cost: 0,  hex: '#38bdf8', dark: '#0284c7', icon: '🔵' },
-        { id: 'color_gold',   category: 'color', name: 'Sunshine Gold', cost: 15, hex: '#fbbf24', dark: '#d97706', icon: '🟡' },
-        { id: 'color_mint',   category: 'color', name: 'Mint Green',    cost: 20, hex: '#34d399', dark: '#059669', icon: '🟢' },
-        { id: 'color_pink',   category: 'color', name: 'Bubblegum',     cost: 25, hex: '#f472b6', dark: '#db2777', icon: '🩷' },
-        { id: 'color_lava',   category: 'color', name: 'Lava Red',      cost: 30, hex: '#fb7185', dark: '#e11d48', icon: '🔴' },
-        { id: 'color_purple', category: 'color', name: 'Cyber Purple',  cost: 35, hex: '#a78bfa', dark: '#7c3aed', icon: '🟣' },
-        { id: 'color_orange', category: 'color', name: 'Sunset Orange', cost: 40, hex: '#fb923c', dark: '#ea580c', icon: '🟠' },
-        { id: 'color_dark',   category: 'color', name: 'Stealth Dark',  cost: 55, hex: '#475569', dark: '#1e293b', icon: '⚫' },
+      function getTableStats(tbl) {
+        if (!state.tables[tbl]) {
+          state.tables[tbl] = {
+            1: { stars: 0, best: 0 }, 2: { stars: 0, best: 0 }, 3: { stars: 0, best: 0 },
+            4: { stars: 0, best: 0 }, 5: { stars: 0, best: 0 }, 6: { stars: 0, best: 0 }
+          };
+        }
+        return state.tables[tbl];
+      }
 
-        // 2. Chassis / Body (6)
-        { id: 'body_box',     category: 'body', name: 'Classic Box',    cost: 0,  icon: '🤖' },
-        { id: 'body_pod',     category: 'body', name: 'Round Pod',      cost: 25, icon: '🥚' },
-        { id: 'body_tank',    category: 'body', name: 'Heavy Tank',     cost: 35, icon: '🚜' },
-        { id: 'body_crt',     category: 'body', name: 'Retro TV Bot',   cost: 40, icon: '📺' },
-        { id: 'body_rocket',  category: 'body', name: 'Rocket Hull',    cost: 50, icon: '🚀' },
-        { id: 'body_ninja',   category: 'body', name: 'Ninja Frame',    cost: 60, icon: '🥷' },
+      var state = loadState();
+      var currentWsCategory = 'paint';
 
-        // 3. Toppers / Hats (6)
-        { id: 'hat_antenna',  category: 'hat', name: 'Bolt Antenna',    cost: 0,  icon: '📡' },
-        { id: 'hat_crown',    category: 'hat', name: 'Gold Crown',      cost: 30, icon: '👑' },
-        { id: 'hat_unicorn',  category: 'hat', name: 'Unicorn Horn',    cost: 35, icon: '🦄' },
-        { id: 'hat_wizard',   category: 'hat', name: 'Wizard Hat',      cost: 45, icon: '🧙' },
-        { id: 'hat_fins',     category: 'hat', name: 'Twin Fins',       cost: 40, icon: '🦈' },
-        { id: 'hat_dish',     category: 'hat', name: 'Space Dish',      cost: 50, icon: '🛸' },
+      /* -------------------------------------------------
+         4. WEB AUDIO SFX & 8-TRACK CHIPTUNE JUKEBOX
+         ------------------------------------------------- */
+      var audioCtx = null;
+      var musicTimer = null;
+      var musicPlaying = false;
+      var musicStep = 0;
 
-        // 4. Visors & Faces (6)
-        { id: 'eyes_happy',   category: 'eyes', name: 'Happy LEDs',     cost: 0,  icon: '👀' },
-        { id: 'eyes_shades',  category: 'eyes', name: 'Cool Shades',    cost: 20, icon: '😎' },
-        { id: 'eyes_visor',   category: 'eyes', name: 'Cyber Visor',    cost: 30, icon: '🥽' },
-        { id: 'eyes_heart',   category: 'eyes', name: 'Heart Eyes',     cost: 35, icon: '😍' },
-        { id: 'eyes_pirate',  category: 'eyes', name: 'Pirate Patch',   cost: 40, icon: '🏴‍☠️' },
-        { id: 'eyes_stars',   category: 'eyes', name: 'Star Eyes',      cost: 45, icon: '🤩' },
-
-        // 5. Arms & Boosters (6)
-        { id: 'arms_claws',   category: 'arms', name: 'Classic Claws',  cost: 0,  icon: '🦾' },
-        { id: 'arms_jetpack', category: 'arms', name: 'Twin Jetpacks',  cost: 35, icon: '🔥' },
-        { id: 'arms_lasers',  category: 'arms', name: 'Laser Blasters', cost: 40, icon: '⚡' },
-        { id: 'arms_wand',    category: 'arms', name: 'Star Wand',      cost: 45, icon: '🪄' },
-        { id: 'arms_knight',  category: 'arms', name: 'Shield & Sword', cost: 55, icon: '🛡️' },
-        { id: 'arms_wings',   category: 'arms', name: 'Turbo Wings',    cost: 65, icon: '🦋' }
+      var MUSIC_TRACKS = [
+        {
+          name: 'Sunny Bot', desc: 'Upbeat major bounce', bpm: 128, wave: 'triangle',
+          notes: [523, 659, 784, 659, 880, 784, 659, 587, 523, 587, 659, 784, 1046, 784, 659, 523],
+          bass:  [262, 0,   262, 0,   220, 0,   220, 0,   175, 0,   175, 0,   196,  0,   196, 0]
+        },
+        {
+          name: 'Space Hop', desc: 'Cosmic arpeggio', bpm: 138, wave: 'sine',
+          notes: [440, 523, 659, 880, 659, 523, 392, 587, 440, 659, 784, 880, 987, 880, 659, 523],
+          bass:  [220, 0,   0,   220, 196, 0,   0,   196, 175, 0,   0,   175, 165, 0,   196, 0]
+        },
+        {
+          name: 'Turbo Dance', desc: 'Energetic arcade beat', bpm: 150, wave: 'square',
+          notes: [587, 740, 880, 740, 987, 880, 740, 587, 659, 784, 987, 1175, 987, 784, 659, 587],
+          bass:  [147, 147, 0,   147, 165, 165, 0,   165, 196, 196, 0,   196, 220, 0,   196, 0]
+        },
+        {
+          name: 'Pixel Parade', desc: 'Playful marching melody', bpm: 120, wave: 'square',
+          notes: [392, 392, 523, 587, 659, 587, 523, 392, 440, 440, 523, 659, 587, 523, 494, 392],
+          bass:  [196, 0,   131, 0,   196, 0,   131, 0,   220, 0,   175, 0,   196, 0,   196, 0]
+        },
+        {
+          name: 'Ocean Groove', desc: 'Relaxed bubbly waves', bpm: 108, wave: 'sine',
+          notes: [392, 494, 587, 659, 587, 494, 440, 523, 587, 659, 784, 659, 587, 523, 494, 392],
+          bass:  [196, 0,   0,   196, 175, 0,   0,   175, 165, 0,   0,   165, 147, 0,   196, 0]
+        },
+        {
+          name: 'Robo Funk', desc: 'Bouncy bassline groove', bpm: 118, wave: 'triangle',
+          notes: [330, 0,   392, 440, 0,   523, 440, 392, 330, 0,   494, 523, 587, 523, 440, 392],
+          bass:  [165, 165, 0,   196, 220, 0,   196, 0,   165, 165, 0,   247, 196, 0,   165, 0]
+        },
+        {
+          name: 'Starlight Lullaby', desc: 'Gentle bell melody', bpm: 94, wave: 'sine',
+          notes: [523, 0,   659, 0,   784, 0,   659, 0,   880, 0,   784, 0,   659, 587, 523, 0],
+          bass:  [262, 0,   0,   0,   196, 0,   0,   0,   220, 0,   0,   0,   175, 0,   196, 0]
+        },
+        {
+          name: 'Boss Level', desc: 'Heroic Speed Timer pulse', bpm: 160, wave: 'sawtooth',
+          notes: [440, 440, 523, 440, 587, 523, 494, 440, 440, 440, 659, 587, 523, 494, 440, 392],
+          bass:  [110, 110, 110, 0,   131, 131, 131, 0,   147, 147, 147, 0,   165, 0,   147, 0]
+        }
       ];
 
-      function renderRobotSVG(equipped) {
-        const eq = equipped || gameState.equipped;
-        const cObj = SHOP_ITEMS.find(function (i) { return i.id === eq.color; }) || SHOP_ITEMS[0];
-        const mainC = cObj.hex;
-        const darkC = cObj.dark;
-        const tblLabel = gameState.activeTable + '× BOT';
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
 
-        let backGear = '';
-        if (eq.arms === 'arms_jetpack') {
-          backGear =
-            '<rect x="30" y="96" width="16" height="38" rx="6" fill="#475569" stroke="#1e293b" stroke-width="3"/>' +
-            '<rect x="114" y="96" width="16" height="38" rx="6" fill="#475569" stroke="#1e293b" stroke-width="3"/>' +
-            '<polygon points="32,134 38,156 44,134" fill="#f97316"/>' +
-            '<polygon points="116,134 122,156 128,134" fill="#f97316"/>';
-        } else if (eq.arms === 'arms_wings') {
-          backGear =
-            '<path d="M44 98 C6 72, 2 126, 44 130 Z" fill="#fef08a" stroke="#eab308" stroke-width="3"/>' +
-            '<path d="M116 98 C154 72, 158 126, 116 130 Z" fill="#fef08a" stroke="#eab308" stroke-width="3"/>';
+      function playTone(freq, dur, type, vol) {
+        try {
+          ensureAudio();
+          if (!audioCtx || !freq) return;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol || 0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      var SFX = {
+        click: function () { if (state.sfxOn) playTone(560, 0.06, 'sine', 0.06); },
+        correct: function () {
+          if (!state.sfxOn) return;
+          playTone(523, 0.1, 'triangle', 0.09);
+          setTimeout(function () { playTone(659, 0.1, 'triangle', 0.09); }, 70);
+          setTimeout(function () { playTone(784, 0.18, 'triangle', 0.1); }, 140);
+        },
+        wrong: function () {
+          if (!state.sfxOn) return;
+          playTone(230, 0.16, 'sawtooth', 0.06);
+          setTimeout(function () { playTone(180, 0.22, 'sawtooth', 0.06); }, 90);
+        },
+        unlock: function () {
+          if (!state.sfxOn) return;
+          playTone(659, 0.09, 'triangle', 0.09);
+          setTimeout(function () { playTone(880, 0.09, 'triangle', 0.09); }, 80);
+          setTimeout(function () { playTone(1046, 0.2, 'triangle', 0.11); }, 160);
         }
+      };
 
-        let legsSVG =
-          '<rect x="56" y="138" width="14" height="20" rx="5" fill="#64748b" stroke="#1e293b" stroke-width="3"/>' +
-          '<rect x="90" y="138" width="14" height="20" rx="5" fill="#64748b" stroke="#1e293b" stroke-width="3"/>' +
-          '<rect x="50" y="154" width="24" height="12" rx="6" fill="' + darkC + '" stroke="#1e293b" stroke-width="3"/>' +
-          '<rect x="86" y="154" width="24" height="12" rx="6" fill="' + darkC + '" stroke="#1e293b" stroke-width="3"/>';
+      function startMusicLoop() {
+        stopMusicLoop();
+        musicPlaying = true;
+        var track = MUSIC_TRACKS[state.musicTrack % MUSIC_TRACKS.length];
+        var stepMs = Math.round((60 / track.bpm) * 500);
+        musicTimer = setInterval(function () {
+          if (!musicPlaying) return;
+          var idx = musicStep % track.notes.length;
+          musicStep++;
+          var note = track.notes[idx];
+          var bass = track.bass[idx];
+          if (note) playTone(note, (stepMs / 1000) * 0.78, track.wave, track.wave === 'sawtooth' ? 0.018 : 0.025);
+          if (bass) playTone(bass, (stepMs / 1000) * 0.88, 'triangle', 0.028);
+        }, stepMs);
+        updateMusicUI();
+      }
 
-        if (eq.body === 'body_tank') {
-          legsSVG =
-            '<rect x="38" y="140" width="84" height="22" rx="11" fill="#334155" stroke="#0f172a" stroke-width="3.5"/>' +
-            '<circle cx="52" cy="151" r="6" fill="#94a3b8"/>' +
-            '<circle cx="80" cy="151" r="6" fill="#94a3b8"/>' +
-            '<circle cx="108" cy="151" r="6" fill="#94a3b8"/>';
-        } else if (eq.body === 'body_rocket') {
-          legsSVG =
-            '<polygon points="46,136 32,162 56,144" fill="' + darkC + '" stroke="#1e293b" stroke-width="3"/>' +
-            '<polygon points="114,136 128,162 104,144" fill="' + darkC + '" stroke="#1e293b" stroke-width="3"/>' +
-            '<polygon points="66,142 80,166 94,142" fill="#f97316"/>';
-        }
+      function stopMusicLoop() {
+        musicPlaying = false;
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        updateMusicUI();
+      }
 
-        let armsSVG =
-          '<rect x="24" y="96" width="18" height="32" rx="9" fill="' + darkC + '" stroke="#1e293b" stroke-width="3"/>' +
-          '<rect x="118" y="96" width="18" height="32" rx="9" fill="' + darkC + '" stroke="#1e293b" stroke-width="3"/>';
+      function updateMusicUI() {
+        var track = MUSIC_TRACKS[state.musicTrack % MUSIC_TRACKS.length];
+        document.getElementById('music-label').textContent = musicPlaying ? 'On' : 'Music';
+        document.getElementById('btn-jukebox-open').classList.toggle('active', musicPlaying);
+        document.getElementById('home-track-name').textContent = track.name;
+        var playBtn = document.getElementById('btn-jukebox-play');
+        if (playBtn) playBtn.textContent = musicPlaying ? '⏸ Pause Music' : '▶ Play Music';
+        renderJukeboxGrid();
+      }
 
-        if (eq.arms === 'arms_lasers') {
-          armsSVG +=
-            '<rect x="18" y="114" width="14" height="22" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>' +
-            '<rect x="128" y="114" width="14" height="22" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>';
+      function renderJukeboxGrid() {
+        var grid = document.getElementById('jukebox-grid');
+        if (!grid) return;
+        grid.innerHTML = MUSIC_TRACKS.map(function (t, i) {
+          var active = (state.musicTrack % MUSIC_TRACKS.length) === i;
+          return (
+            '<button type="button" class="track-btn ' + (active ? 'active' : '') + '" data-track="' + i + '">' +
+              '<span class="track-name">' + (active && musicPlaying ? '🔊 ' : '🎵 ') + t.name + '</span>' +
+              '<span class="track-meta">' + t.bpm + ' BPM • ' + t.desc + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      /* -------------------------------------------------
+         5. CONFETTI
+         ------------------------------------------------- */
+      function burstConfetti() {
+        try {
+          var c = document.getElementById('confetti-layer');
+          var ctx = c.getContext('2d');
+          c.width = window.innerWidth;
+          c.height = window.innerHeight;
+          var colors = ['#38bdf8', '#facc15', '#4ade80', '#f472b6', '#a78bfa', '#fb923c'];
+          var pieces = [];
+          for (var i = 0; i < 48; i++) {
+            pieces.push({
+              x: c.width / 2 + (Math.random() - 0.5) * 140,
+              y: c.height * 0.35,
+              vx: (Math.random() - 0.5) * 12,
+              vy: -Math.random() * 10 - 3,
+              size: 6 + Math.random() * 6,
+              color: colors[i % colors.length],
+              rot: Math.random() * 360
+            });
+          }
+          var frames = 0;
+          function tick() {
+            ctx.clearRect(0, 0, c.width, c.height);
+            pieces.forEach(function (p) {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.35;
+              p.rot += 7;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot * Math.PI / 180);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+              ctx.restore();
+            });
+            frames++;
+            if (frames < 65) requestAnimationFrame(tick);
+            else ctx.clearRect(0, 0, c.width, c.height);
+          }
+          requestAnimationFrame(tick);
+        } catch (e) {}
+      }
+
+      /* -------------------------------------------------
+         6. CUSTOM ROBOT SVG (TUMMY NAME + GIANT WINGS)
+         ------------------------------------------------- */
+      function getPaintObj() {
+        return SHOP_ITEMS.paint.find(function (x) { return x.id === state.equipped.paint; }) || SHOP_ITEMS.paint[0];
+      }
+
+      function renderBotSVG() {
+        var p = getPaintObj();
+        var eq = state.equipped;
+        var safeName = String(state.botName || 'BOT').trim().toUpperCase().slice(0, 14) || 'BOT';
+        var escapedName = safeName.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var fontSize = safeName.length <= 5 ? 12 : safeName.length <= 8 ? 9.6 : safeName.length <= 11 ? 7.8 : 6.4;
+
+        var armsSVG = '';
+        if (eq.arms === 'arms_wings') {
+          armsSVG =
+            '<path d="M88,118 C48,66 6,54 2,96 C12,118 32,124 22,140 C48,136 72,132 88,128 Z" fill="#fef08a" stroke="#0f172a" stroke-width="3.5"/>' +
+            '<path d="M132,118 C172,66 214,54 218,96 C208,118 188,124 198,140 C172,136 148,132 132,128 Z" fill="#fef08a" stroke="#0f172a" stroke-width="3.5"/>' +
+            '<path d="M78,114 C48,84 24,80 20,104" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M142,114 C172,84 196,80 200,104" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>';
+        } else if (eq.arms === 'arms_jetpack') {
+          armsSVG =
+            '<rect x="52" y="102" width="18" height="36" rx="6" fill="#64748b" stroke="#0f172a" stroke-width="3"/>' +
+            '<rect x="150" y="102" width="18" height="36" rx="6" fill="#64748b" stroke="#0f172a" stroke-width="3"/>' +
+            '<polygon points="53,138 69,138 61,158" fill="#fb923c"/><polygon points="151,138 167,138 159,158" fill="#fb923c"/>';
+        } else if (eq.arms === 'arms_lasers') {
+          armsSVG =
+            '<rect x="44" y="108" width="28" height="12" rx="5" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>' +
+            '<rect x="148" y="108" width="28" height="12" rx="5" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>' +
+            '<circle cx="42" cy="114" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/><circle cx="178" cy="114" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>';
         } else if (eq.arms === 'arms_wand') {
-          armsSVG +=
-            '<line x1="132" y1="118" x2="148" y2="84" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>' +
-            '<text x="138" y="84" font-size="18">⭐</text>';
-        } else if (eq.arms === 'arms_knight') {
-          armsSVG +=
-            '<path d="M16 102 L36 102 L36 122 Q26 134 16 122 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>' +
-            '<line x1="134" y1="116" x2="146" y2="82" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>';
-        }
-
-        let torsoSVG = '';
-        if (eq.body === 'body_pod') {
-          torsoSVG = '<ellipse cx="80" cy="116" rx="38" ry="28" fill="' + mainC + '" stroke="#1e293b" stroke-width="3.5"/>';
-        } else if (eq.body === 'body_crt') {
-          torsoSVG = '<rect x="40" y="88" width="80" height="54" rx="10" fill="' + mainC + '" stroke="#1e293b" stroke-width="3.5"/>';
+          armsSVG =
+            '<line x1="158" y1="114" x2="188" y2="86" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>' +
+            '<text x="180" y="88" font-size="22">⭐</text>' +
+            '<rect x="50" y="108" width="22" height="12" rx="6" fill="' + p.dark + '" stroke="#0f172a" stroke-width="3"/>';
+        } else if (eq.arms === 'arms_shield') {
+          armsSVG =
+            '<path d="M36,100 L66,100 L66,126 L51,142 L36,126 Z" fill="#3b82f6" stroke="#0f172a" stroke-width="3"/>' +
+            '<path d="M51,106 L51,134 M42,118 L60,118" stroke="#fef08a" stroke-width="3.5"/>' +
+            '<rect x="148" y="108" width="22" height="12" rx="6" fill="' + p.dark + '" stroke="#0f172a" stroke-width="3"/>';
         } else {
-          torsoSVG = '<rect x="44" y="90" width="72" height="52" rx="16" fill="' + mainC + '" stroke="#1e293b" stroke-width="3.5"/>';
+          armsSVG =
+            '<path d="M72,110 L46,118 L46,130" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>' +
+            '<path d="M148,110 L174,118 L174,130" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>' +
+            '<circle cx="46" cy="132" r="8" fill="' + p.dark + '" stroke="#0f172a" stroke-width="3"/>' +
+            '<circle cx="174" cy="132" r="8" fill="' + p.dark + '" stroke="#0f172a" stroke-width="3"/>';
         }
 
-        let hatSVG = '';
-        if (eq.hat === 'hat_antenna') {
-          hatSVG =
-            '<line x1="80" y1="34" x2="80" y2="15" stroke="#475569" stroke-width="5" stroke-linecap="round"/>' +
-            '<circle cx="80" cy="12" r="7" fill="#facc15" stroke="#1e293b" stroke-width="3"/>';
-        } else if (eq.hat === 'hat_crown') {
-          hatSVG =
-            '<polygon points="52,35 58,13 70,25 80,9 90,25 102,13 108,35" fill="#facc15" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>';
-        } else if (eq.hat === 'hat_unicorn') {
-          hatSVG =
-            '<polygon points="71,35 80,5 89,35" fill="#f472b6" stroke="#be185d" stroke-width="3" stroke-linejoin="round"/>';
-        } else if (eq.hat === 'hat_wizard') {
-          hatSVG =
-            '<ellipse cx="80" cy="34" rx="46" ry="6" fill="#7c3aed" stroke="#1e293b" stroke-width="2.5"/>' +
-            '<polygon points="56,34 80,4 104,34" fill="#8b5cf6" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>';
-        } else if (eq.hat === 'hat_fins') {
-          hatSVG =
-            '<polygon points="48,36 44,12 66,34" fill="' + darkC + '" stroke="#1e293b" stroke-width="3"/>' +
-            '<polygon points="112,36 116,12 94,34" fill="' + darkC + '" stroke="#1e293b" stroke-width="3"/>';
-        } else if (eq.hat === 'hat_dish') {
-          hatSVG =
-            '<path d="M58 18 Q80 34 102 18" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>' +
-            '<line x1="80" y1="24" x2="80" y2="10" stroke="#334155" stroke-width="3"/>' +
-            '<circle cx="80" cy="9" r="4" fill="#38bdf8"/>';
+        var feetSVG = '';
+        if (eq.feet === 'feet_wheels') {
+          feetSVG = '<circle cx="88" cy="160" r="11" fill="#334155" stroke="#0f172a" stroke-width="3"/><circle cx="132" cy="160" r="11" fill="#334155" stroke="#0f172a" stroke-width="3"/><circle cx="88" cy="160" r="4" fill="#e2e8f0"/><circle cx="132" cy="160" r="4" fill="#e2e8f0"/>';
+        } else if (eq.feet === 'feet_springs') {
+          feetSVG = '<path d="M88,144 L80,150 L96,156 L82,163" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/><path d="M132,144 L124,150 L140,156 L126,163" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/><rect x="74" y="162" width="24" height="8" rx="4" fill="' + p.dark + '" stroke="#0f172a" stroke-width="2.5"/><rect x="122" y="162" width="24" height="8" rx="4" fill="' + p.dark + '" stroke="#0f172a" stroke-width="2.5"/>';
+        } else if (eq.feet === 'feet_rockets') {
+          feetSVG = '<rect x="78" y="144" width="18" height="14" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/><rect x="124" y="144" width="18" height="14" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/><polygon points="79,158 95,158 87,174" fill="#f97316"/><polygon points="125,158 141,158 133,174" fill="#f97316"/>';
+        } else if (eq.feet === 'feet_skates') {
+          feetSVG = '<rect x="74" y="146" width="26" height="13" rx="6" fill="#ec4899" stroke="#0f172a" stroke-width="2.5"/><rect x="120" y="146" width="26" height="13" rx="6" fill="#ec4899" stroke="#0f172a" stroke-width="2.5"/><circle cx="80" cy="164" r="5" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><circle cx="94" cy="164" r="5" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><circle cx="126" cy="164" r="5" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><circle cx="140" cy="164" r="5" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>';
+        } else if (eq.feet === 'feet_treads') {
+          feetSVG = '<rect x="68" y="146" width="84" height="20" rx="10" fill="#334155" stroke="#0f172a" stroke-width="3"/><circle cx="82" cy="156" r="5" fill="#94a3b8"/><circle cx="110" cy="156" r="5" fill="#94a3b8"/><circle cx="138" cy="156" r="5" fill="#94a3b8"/>';
+        } else {
+          feetSVG = '<rect x="78" y="144" width="18" height="22" rx="6" fill="' + p.dark + '" stroke="#0f172a" stroke-width="3"/><rect x="124" y="144" width="18" height="22" rx="6" fill="' + p.dark + '" stroke="#0f172a" stroke-width="3"/>';
         }
 
-        let eyesSVG = '';
-        if (eq.eyes === 'eyes_happy') {
-          eyesSVG =
-            '<circle cx="65" cy="59" r="9" fill="#ffffff"/>' +
-            '<circle cx="95" cy="59" r="9" fill="#ffffff"/>' +
-            '<circle cx="67" cy="59" r="4.5" fill="#0f172a"/>' +
-            '<circle cx="97" cy="59" r="4.5" fill="#0f172a"/>';
-        } else if (eq.eyes === 'eyes_shades') {
-          eyesSVG =
-            '<rect x="51" y="51" width="24" height="14" rx="4" fill="#020617" stroke="#facc15" stroke-width="2"/>' +
-            '<rect x="85" y="51" width="24" height="14" rx="4" fill="#020617" stroke="#facc15" stroke-width="2"/>' +
-            '<line x1="75" y1="56" x2="85" y2="56" stroke="#facc15" stroke-width="3"/>';
-        } else if (eq.eyes === 'eyes_visor') {
-          eyesSVG =
-            '<rect x="49" y="50" width="62" height="18" rx="9" fill="#06b6d4" stroke="#cffafe" stroke-width="2.5"/>' +
-            '<line x1="56" y1="55" x2="74" y2="55" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>';
-        } else if (eq.eyes === 'eyes_heart') {
-          eyesSVG =
-            '<text x="53" y="66" font-size="19">❤️</text>' +
-            '<text x="85" y="66" font-size="19">❤️</text>';
-        } else if (eq.eyes === 'eyes_pirate') {
-          eyesSVG =
-            '<line x1="48" y1="49" x2="112" y2="63" stroke="#ef4444" stroke-width="3"/>' +
-            '<circle cx="65" cy="57" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>' +
-            '<circle cx="95" cy="59" r="8" fill="#ffffff"/>' +
-            '<circle cx="96" cy="59" r="4" fill="#0f172a"/>';
-        } else if (eq.eyes === 'eyes_stars') {
-          eyesSVG =
-            '<text x="53" y="66" font-size="19">⭐</text>' +
-            '<text x="85" y="66" font-size="19">⭐</text>';
-        }
+        var torsoSVG = '';
+        if (eq.chassis === 'body_round') torsoSVG = '<rect x="66" y="92" width="88" height="58" rx="28" fill="' + p.color + '" stroke="#0f172a" stroke-width="4"/>';
+        else if (eq.chassis === 'body_tank') torsoSVG = '<rect x="58" y="94" width="104" height="56" rx="12" fill="' + p.color + '" stroke="#0f172a" stroke-width="4"/>';
+        else if (eq.chassis === 'body_retro') torsoSVG = '<rect x="64" y="94" width="92" height="54" rx="8" fill="' + p.color + '" stroke="#0f172a" stroke-width="4"/>';
+        else if (eq.chassis === 'body_rocket') torsoSVG = '<path d="M72,94 L148,94 L158,148 L62,148 Z" fill="' + p.color + '" stroke="#0f172a" stroke-width="4"/>';
+        else torsoSVG = '<rect x="68" y="94" width="84" height="54" rx="14" fill="' + p.color + '" stroke="#0f172a" stroke-width="4"/>';
 
-        const ninjaMask = eq.body === 'body_ninja'
-          ? '<rect x="40" y="66" width="80" height="16" rx="6" fill="#0f172a"/>'
-          : '';
+        var topperSVG = '';
+        if (eq.topper === 'top_crown') topperSVG = '<polygon points="84,42 90,20 100,32 110,16 120,32 130,20 136,42" fill="#facc15" stroke="#0f172a" stroke-width="3"/>';
+        else if (eq.topper === 'top_unicorn') topperSVG = '<polygon points="100,42 110,8 120,42" fill="#f472b6" stroke="#0f172a" stroke-width="3"/>';
+        else if (eq.topper === 'top_wizard') topperSVG = '<polygon points="78,44 110,8 142,44" fill="#7c3aed" stroke="#0f172a" stroke-width="3"/>';
+        else if (eq.topper === 'top_fins') topperSVG = '<polygon points="80,44 72,18 96,44" fill="#ef4444" stroke="#0f172a" stroke-width="3"/><polygon points="140,44 148,18 124,44" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>';
+        else if (eq.topper === 'top_dish') topperSVG = '<line x1="110" y1="42" x2="110" y2="24" stroke="#0f172a" stroke-width="4"/><path d="M90,26 Q110,6 130,26 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>';
+        else topperSVG = '<line x1="110" y1="42" x2="110" y2="22" stroke="#0f172a" stroke-width="4"/><circle cx="110" cy="18" r="8" fill="#facc15" stroke="#0f172a" stroke-width="3"/>';
+
+        var eyesSVG = '';
+        if (eq.visor === 'visor_shades') eyesSVG = '<rect x="78" y="54" width="28" height="14" rx="4" fill="#0f172a"/><rect x="114" y="54" width="28" height="14" rx="4" fill="#0f172a"/><line x1="106" y1="60" x2="114" y2="60" stroke="#0f172a" stroke-width="4"/>';
+        else if (eq.visor === 'visor_cyber') eyesSVG = '<rect x="76" y="52" width="68" height="16" rx="8" fill="#0f172a"/><rect x="82" y="57" width="56" height="6" rx="3" fill="#22d3ee"/>';
+        else if (eq.visor === 'visor_hearts') eyesSVG = '<text x="84" y="69" font-size="18">❤️</text><text x="118" y="69" font-size="18">❤️</text>';
+        else if (eq.visor === 'visor_pirate') eyesSVG = '<circle cx="94" cy="60" r="8" fill="#0f172a"/><circle cx="94" cy="60" r="3" fill="#fff"/><circle cx="126" cy="60" r="9" fill="#0f172a"/><line x1="72" y1="50" x2="148" y2="64" stroke="#0f172a" stroke-width="3"/>';
+        else if (eq.visor === 'visor_stars') eyesSVG = '<text x="84" y="69" font-size="18">⭐</text><text x="118" y="69" font-size="18">⭐</text>';
+        else eyesSVG = '<circle cx="94" cy="60" r="8" fill="#0f172a"/><circle cx="96" cy="58" r="2.8" fill="#ffffff"/><circle cx="126" cy="60" r="8" fill="#0f172a"/><circle cx="128" cy="58" r="2.8" fill="#ffffff"/>';
 
         return (
-          '<svg viewBox="0 0 160 175" style="width:100%; height:100%;">' +
-            backGear +
-            legsSVG +
-            armsSVG +
-            torsoSVG +
-            '<rect x="55" y="102" width="50" height="27" rx="8" fill="#1e293b"/>' +
-            '<text x="80" y="120" text-anchor="middle" fill="#4ade80" font-weight="900" font-size="14">' + tblLabel + '</text>' +
-            '<rect x="70" y="80" width="20" height="12" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>' +
-            hatSVG +
-            '<rect x="40" y="34" width="80" height="50" rx="18" fill="' + mainC + '" stroke="#1e293b" stroke-width="3.5"/>' +
-            '<rect x="48" y="42" width="64" height="34" rx="12" fill="#1e293b"/>' +
-            eyesSVG +
-            '<path d="M 71 69 Q 80 74 89 69" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-            ninjaMask +
+          '<svg viewBox="0 0 220 180" style="width:100%; height:100%; overflow:visible;">' +
+            armsSVG + feetSVG + torsoSVG +
+            '<rect x="76" y="106" width="68" height="28" rx="8" fill="#0f172a"/>' +
+            '<text x="110" y="125" text-anchor="middle" fill="#4ade80" font-weight="900" font-size="' + fontSize + '" font-family="Arial,sans-serif">' + escapedName + '</text>' +
+            '<rect x="98" y="84" width="24" height="12" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>' +
+            '<rect x="70" y="40" width="80" height="46" rx="16" fill="' + p.color + '" stroke="#0f172a" stroke-width="4"/>' +
+            topperSVG + eyesSVG +
+            '<path d="M96,74 Q110,82 124,74" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
           '</svg>'
         );
       }
 
-      /* =========================================================================
-         5. FIVE GENTLE CURRICULUM STAGES (ADAPTS TO ACTIVE TABLE 1x..10x)
-         ========================================================================= */
-      function getStagesConfig(tbl) {
-        const isTwo = tbl === 2;
+      /* -------------------------------------------------
+         7. NAVIGATION & HOME
+         ------------------------------------------------- */
+      function showView(viewId) {
+        stopQuizTimer();
+        var views = document.querySelectorAll('.app-view');
+        for (var i = 0; i < views.length; i++) views[i].classList.add('hidden');
+        document.getElementById(viewId).classList.remove('hidden');
+        window.scrollTo(0, 0);
+      }
+
+      function refreshHeaderAndHome() {
+        var tbl = state.activeTable;
+        document.getElementById('header-table-badge').textContent = tbl + '× Table';
+        document.getElementById('header-bolts').textContent = String(state.bolts);
+        document.getElementById('ws-bolts').textContent = String(state.bolts);
+        document.getElementById('btn-sfx-toggle').textContent = state.sfxOn ? '🔊' : '🔇';
+        document.getElementById('btn-sfx-toggle').classList.toggle('active', state.sfxOn);
+        document.getElementById('home-greeting').textContent = 'Hi ' + state.playerName + '!';
+        document.getElementById('home-sub').textContent = 'Power up ' + state.botName + ' on the ' + tbl + '× table!';
+        document.getElementById('home-bot-preview').innerHTML = renderBotSVG();
+        document.getElementById('ws-bot-preview').innerHTML = renderBotSVG();
+        updateMusicUI();
+        renderStageCards();
+      }
+
+      function getStageDefs(tbl) {
         return [
-          {
-            id: 1,
-            css: 's1',
-            btnClass: 'btn-green',
-            pill: 'Stage 1 • Explore',
-            name: 'Count & Groups (In Order)',
-            desc: 'Step calmly from 1 × ' + tbl + ' up to 12 × ' + tbl + ' with visual groups you can count!',
-            boltsReward: '+12 🔩'
-          },
-          {
-            id: 2,
-            css: 's2',
-            btnClass: 'btn-blue',
-            pill: 'Stage 2 • Recall',
-            name: 'Turbo Recall (Mixed)',
-            desc: 'Jumbled ' + tbl + '× questions both ways (like 4 × ' + tbl + ' and ' + tbl + ' × 4) to build rapid recall.',
-            boltsReward: '+16 🔩'
-          },
-          {
-            id: 3,
-            css: 's3',
-            btnClass: 'btn-amber',
-            pill: isTwo ? 'Stage 3 • Doubles' : 'Stage 3 • Puzzles',
-            name: isTwo ? 'Double Power (No Division)' : 'Missing Numbers (No Division)',
-            desc: isTwo
-              ? 'Focus purely on doubling numbers (Double 7 = 14) to strengthen your 2× table!'
-              : 'Find the missing factor (? × ' + tbl + ' = ' + (tbl * 6) + ') before tackling division.',
-            boltsReward: '+20 🔩'
-          },
-          {
-            id: 4,
-            css: 's4',
-            btnClass: 'btn-rose',
-            pill: 'Stage 4 • Sharing',
-            name: isTwo ? 'Halving & Sharing by 2' : 'Division & Sharing by ' + tbl,
-            desc: 'Dedicated inverse division practice (' + (tbl * 8) + ' ÷ ' + tbl + ' = ?) with equal-group hints.',
-            boltsReward: '+24 🔩'
-          },
-          {
-            id: 5,
-            css: 's5',
-            btnClass: 'btn-purple',
-            pill: 'Stage 5 • Mastery',
-            name: 'Master Mechanic Mix',
-            desc: 'The ultimate Year 2–4 challenge mixing ' + tbl + '× facts, missing gears, and division!',
-            boltsReward: '+30 🔩'
-          }
+          { id: 1, title: 'Count & Groups', desc: '10 random sums (1×' + tbl + ' to 20×' + tbl + ')', cls: 'stage-c1' },
+          { id: 2, title: 'Turbo Recall', desc: 'Mixed order (a×b & b×a) up to 20', cls: 'stage-c2' },
+          { id: 3, title: tbl === 2 ? 'Double Power' : 'Missing Numbers', desc: tbl === 2 ? 'Practice doubling up to 20' : '? × ' + tbl + ' = Y puzzles up to 20', cls: 'stage-c3' },
+          { id: 4, title: 'Division & Sharing', desc: 'Divide & halve by ' + tbl + ' up to 20', cls: 'stage-c4' },
+          { id: 5, title: 'Master Mechanic', desc: 'Mixed multiply, missing & divide', cls: 'stage-c5' },
+          { id: 6, title: 'Speed Timer ⚡', desc: '60-second blitz high score!', cls: 'stage-c6' }
         ];
       }
 
-      const GROUP_ICONS = ['🔋', '⭐', '⚽', '🍎', '🚀', '💎', '🤖', '🍩'];
-
-      function generateQuestions(tbl, stageId) {
-        const list = [];
-        let multipliers;
-        if (stageId === 1) {
-          multipliers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-        } else {
-          multipliers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-            .sort(function () { return Math.random() - 0.5; })
-            .slice(0, 10);
-        }
-
-        multipliers.forEach(function (n, idx) {
-          const product = n * tbl;
-          const icon = GROUP_ICONS[idx % GROUP_ICONS.length];
-
-          if (stageId === 1) {
-            list.push({
-              badge: 'Stage 1 • Step ' + n + ' of 12',
-              groups: n,
-              perGroup: tbl,
-              icon: icon,
-              showVisualNow: true,
-              promptHTML:
-                '<span>' + n + '</span> <span style="color:#0ea5e9;">×</span> <span>' + tbl + '</span> ' +
-                '<span style="color:#94a3b8;">=</span> <span id="answer-slot" class="answer-slot">?</span>',
-              answer: product,
-              explain: n + ' groups of ' + tbl + ' = ' + product + '!'
-            });
-          } else if (stageId === 2) {
-            const flipped = Math.random() > 0.5;
-            list.push({
-              badge: flipped ? 'Switch Fact (' + tbl + ' × ?)' : 'Turbo ' + tbl + '× Fact',
-              groups: n,
-              perGroup: tbl,
-              icon: icon,
-              showVisualNow: false,
-              promptHTML: flipped
-                ? '<span>' + tbl + '</span> <span style="color:#0ea5e9;">×</span> <span>' + n + '</span> <span style="color:#94a3b8;">=</span> <span id="answer-slot" class="answer-slot">?</span>'
-                : '<span>' + n + '</span> <span style="color:#0ea5e9;">×</span> <span>' + tbl + '</span> <span style="color:#94a3b8;">=</span> <span id="answer-slot" class="answer-slot">?</span>',
-              answer: product,
-              explain: (flipped ? tbl + ' × ' + n : n + ' × ' + tbl) + ' = ' + product + '!'
-            });
-          } else if (stageId === 3) {
-            if (tbl === 2) {
-              list.push({
-                badge: 'Doubling Power',
-                groups: n,
-                perGroup: 2,
-                icon: icon,
-                showVisualNow: false,
-                promptHTML:
-                  '<span style="color:#d97706;">Double</span> <span>' + n + '</span> ' +
-                  '<span style="color:#94a3b8;">=</span> <span id="answer-slot" class="answer-slot">?</span>',
-                answer: product,
-                explain: 'Double ' + n + ' is ' + n + ' × 2 = ' + product + '!'
-              });
-            } else {
-              list.push({
-                badge: 'Missing Number Puzzle',
-                groups: n,
-                perGroup: tbl,
-                icon: icon,
-                showVisualNow: false,
-                promptHTML:
-                  '<span id="answer-slot" class="answer-slot">?</span> <span style="color:#0ea5e9;">×</span> ' +
-                  '<span>' + tbl + '</span> <span style="color:#94a3b8;">=</span> <span>' + product + '</span>',
-                answer: n,
-                explain: n + ' × ' + tbl + ' = ' + product + '!'
-              });
-            }
-          } else if (stageId === 4) {
-            const askHalve = tbl === 2 && idx % 2 === 1;
-            list.push({
-              badge: askHalve ? 'Halving Challenge' : 'Share by ' + tbl + ' (Division)',
-              groups: n,
-              perGroup: tbl,
-              icon: icon,
-              showVisualNow: false,
-              promptHTML: askHalve
-                ? '<span style="color:#e11d48;">Half of</span> <span>' + product + '</span> <span style="color:#94a3b8;">=</span> <span id="answer-slot" class="answer-slot">?</span>'
-                : '<span>' + product + '</span> <span style="color:#e11d48;">÷</span> <span>' + tbl + '</span> <span style="color:#94a3b8;">=</span> <span id="answer-slot" class="answer-slot">?</span>',
-              answer: n,
-              explain: product + ' ÷ ' + tbl + ' = ' + n + ' (because ' + n + ' × ' + tbl + ' = ' + product + ').'
-            });
-          } else {
-            const mod = idx % 3;
-            if (mod === 0) {
-              list.push({
-                badge: 'Master Recall',
-                groups: n,
-                perGroup: tbl,
-                icon: icon,
-                showVisualNow: false,
-                promptHTML:
-                  '<span>' + n + '</span> <span style="color:#0ea5e9;">×</span> <span>' + tbl + '</span> ' +
-                  '<span style="color:#94a3b8;">=</span> <span id="answer-slot" class="answer-slot">?</span>',
-                answer: product,
-                explain: n + ' × ' + tbl + ' = ' + product + '!'
-              });
-            } else if (mod === 1) {
-              list.push({
-                badge: 'Mystery Gear',
-                groups: n,
-                perGroup: tbl,
-                icon: icon,
-                showVisualNow: false,
-                promptHTML:
-                  '<span id="answer-slot" class="answer-slot">?</span> <span style="color:#0ea5e9;">×</span> ' +
-                  '<span>' + tbl + '</span> <span style="color:#94a3b8;">=</span> <span>' + product + '</span>',
-                answer: n,
-                explain: n + ' × ' + tbl + ' = ' + product + '!'
-              });
-            } else {
-              list.push({
-                badge: 'Inverse Division',
-                groups: n,
-                perGroup: tbl,
-                icon: icon,
-                showVisualNow: false,
-                promptHTML:
-                  '<span>' + product + '</span> <span style="color:#e11d48;">÷</span> <span>' + tbl + '</span> ' +
-                  '<span style="color:#94a3b8;">=</span> <span id="answer-slot" class="answer-slot">?</span>',
-                answer: n,
-                explain: product + ' ÷ ' + tbl + ' = ' + n + '!'
-              });
-            }
-          }
-        });
-
-        return list;
+      function renderStageCards() {
+        var grid = document.getElementById('stage-grid');
+        var stats = getTableStats(state.activeTable);
+        var defs = getStageDefs(state.activeTable);
+        grid.innerHTML = defs.map(function (st) {
+          var s = stats[st.id] || { stars: 0, best: 0 };
+          var starsStr = '⭐'.repeat(s.stars) + '☆'.repeat(Math.max(0, 3 - s.stars));
+          var bestLabel = st.id === 6 ? 'Best: ' + s.best + ' right' : 'Best: ' + s.best + '/10';
+          return (
+            '<button type="button" class="stage-card ' + st.cls + '" data-stage="' + st.id + '">' +
+              '<div class="stage-top"><span class="stage-num">Stage ' + st.id + '</span><span class="stage-stars">' + starsStr + '</span></div>' +
+              '<div class="stage-title">' + st.title + '</div>' +
+              '<div class="stage-desc">' + st.desc + '</div>' +
+              '<div class="stage-best">' + bestLabel + '</div>' +
+            '</button>'
+          );
+        }).join('');
       }
 
-      /* =========================================================================
-         6. GAMEPLAY STATE & LOGIC
-         ========================================================================= */
-      let currentStageId = 1;
-      let questions = [];
-      let qIndex = 0;
-      let roundScore = 0;
-      let streak = 0;
-      let typedAnswer = '';
-      let inputLocked = false;
-      let activeShopCat = 'color';
+      /* -------------------------------------------------
+         8. QUIZ ENGINE
+         ------------------------------------------------- */
+      var quiz = {
+        stage: 1, questions: [], index: 0, score: 0, streak: 0, bestStreak: 0,
+        boltsEarned: 0, typed: '', locked: false, hintUsed: false, timeLeft: 60, timerId: null
+      };
 
-      function spawnConfetti() {
-        const palette = ['#38bdf8', '#4ade80', '#fbbf24', '#f472b6', '#a78bfa'];
-        for (let i = 0; i < 16; i++) {
-          const el = document.createElement('div');
-          el.className = 'confetti';
-          el.style.backgroundColor = palette[i % palette.length];
-          el.style.left = (18 + Math.random() * 64) + 'vw';
-          el.style.top = (25 + Math.random() * 25) + 'vh';
-          document.body.appendChild(el);
-
-          const dx = (Math.random() - 0.5) * 240;
-          const dy = -70 - Math.random() * 120;
-          if (el.animate) {
-            el.animate(
-              [
-                { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-                { transform: 'translate(' + dx + 'px,' + (dy + 210) + 'px) rotate(360deg)', opacity: 0 }
-              ],
-              { duration: 750 + Math.random() * 300, easing: 'ease-out' }
-            );
-          }
-          setTimeout(function () {
-            if (el.parentNode) el.parentNode.removeChild(el);
-          }, 1100);
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
         }
+        return a;
+      }
+
+      function makeQuestion(stage, tbl, m) {
+        var prod = tbl * m;
+        if (stage === 1) return { label: 'Count & Groups', text: m + ' × ' + tbl + ' = ?', answer: prod, groups: m, perGroup: tbl, kind: 'mul' };
+        if (stage === 2) {
+          var flip = Math.random() < 0.5;
+          return { label: 'Turbo Recall', text: flip ? (tbl + ' × ' + m + ' = ?') : (m + ' × ' + tbl + ' = ?'), answer: prod, groups: m, perGroup: tbl, kind: 'mul' };
+        }
+        if (stage === 3) {
+          if (tbl === 2) return { label: 'Double Power', text: 'Double ' + m + ' = ?', answer: prod, groups: 2, perGroup: m, kind: 'mul' };
+          return { label: 'Missing Number', text: '? × ' + tbl + ' = ' + prod, answer: m, groups: m, perGroup: tbl, kind: 'miss' };
+        }
+        if (stage === 4) {
+          if (tbl === 2 && Math.random() < 0.45) return { label: 'Halving Power', text: 'Half of ' + prod + ' = ?', answer: m, groups: 2, perGroup: m, kind: 'div' };
+          return { label: 'Division & Sharing', text: prod + ' ÷ ' + tbl + ' = ?', answer: m, groups: tbl, perGroup: m, kind: 'div' };
+        }
+        var roll = Math.random();
+        if (roll < 0.45) return makeQuestion(2, tbl, m);
+        if (roll < 0.72) return makeQuestion(3, tbl, m);
+        return makeQuestion(4, tbl, m);
+      }
+
+      function buildRoundQuestions(stage, tbl) {
+        var pool = [];
+        for (var m = 1; m <= 20; m++) pool.push(m);
+        pool = shuffle(pool);
+        var count = stage === 6 ? 35 : 10;
+        var out = [];
+        for (var i = 0; i < count; i++) out.push(makeQuestion(stage, tbl, pool[i % pool.length]));
+        return out;
+      }
+
+      function stopQuizTimer() {
+        if (quiz.timerId) { clearInterval(quiz.timerId); quiz.timerId = null; }
       }
 
       function startStage(stageId) {
-        SoundFX.click();
-        currentStageId = stageId;
-        questions = generateQuestions(gameState.activeTable, stageId);
-        qIndex = 0;
-        roundScore = 0;
-        streak = 0;
-        typedAnswer = '';
-        inputLocked = false;
-
-        const cfg = getStagesConfig(gameState.activeTable).find(function (s) { return s.id === stageId; });
-        document.getElementById('game-stage-label').textContent =
-          gameState.activeTable + '× Table • ' + (cfg ? cfg.name : 'Stage ' + stageId);
-
-        navigateTo('game');
-        renderQuestion();
-      }
-
-      function renderVisualGroups(q, showRunningTotal) {
-        const area = document.getElementById('visual-array-area');
-        const maxIconsPerPod = q.perGroup <= 5 ? q.perGroup : 0;
-        let html = '';
-
-        for (let g = 1; g <= q.groups; g++) {
-          let inner = '';
-          if (maxIconsPerPod > 0) {
-            inner = '<div class="group-icons">' + q.icon.repeat(maxIconsPerPod) + '</div>';
-          } else {
-            inner = '<div class="group-icons">' + q.icon + '<span style="font-size:0.78rem;font-weight:900;">×' + q.perGroup + '</span></div>';
-          }
-          const countLabel = showRunningTotal
-            ? '<div class="group-count">' + (g * q.perGroup) + '</div>'
-            : '';
-          html += '<div class="group-pod">' + inner + countLabel + '</div>';
+        SFX.click();
+        stopQuizTimer();
+        quiz = {
+          stage: stageId, questions: buildRoundQuestions(stageId, state.activeTable),
+          index: 0, score: 0, streak: 0, bestStreak: 0, boltsEarned: 0,
+          typed: '', locked: false, hintUsed: false, timeLeft: 60, timerId: null
+        };
+        var def = getStageDefs(state.activeTable)[stageId - 1];
+        document.getElementById('quiz-stage-title').textContent = 'Stage ' + stageId + ': ' + def.title;
+        var isTimer = stageId === 6;
+        document.getElementById('quiz-timer-pill').classList.toggle('hidden', !isTimer);
+        document.getElementById('quiz-progress-track').classList.toggle('hidden', isTimer);
+        showView('view-quiz');
+        if (isTimer) {
+          document.getElementById('quiz-timer-pill').textContent = '⏱ 60s';
+          quiz.timerId = setInterval(function () {
+            quiz.timeLeft--;
+            document.getElementById('quiz-timer-pill').textContent = '⏱ ' + Math.max(0, quiz.timeLeft) + 's';
+            if (quiz.timeLeft <= 0) finishRound();
+          }, 1000);
         }
-        area.innerHTML = html;
+        renderCurrentQuestion();
       }
 
-      function renderQuestion() {
-        const q = questions[qIndex];
-        typedAnswer = '';
-        inputLocked = false;
+      function renderCurrentQuestion() {
+        if (quiz.stage !== 6 && quiz.index >= quiz.questions.length) { finishRound(); return; }
+        if (quiz.stage === 6 && quiz.index >= quiz.questions.length) {
+          quiz.questions = quiz.questions.concat(buildRoundQuestions(6, state.activeTable));
+        }
 
-        document.getElementById('game-q-counter').textContent = 'Question ' + (qIndex + 1) + ' / ' + questions.length;
-        document.getElementById('game-progress-bar').style.width = (((qIndex + 1) / questions.length) * 100) + '%';
-        document.getElementById('game-streak').textContent = String(streak);
-        document.getElementById('question-type-badge').textContent = q.badge;
-        document.getElementById('equation-display').innerHTML = q.promptHTML;
+        var q = quiz.questions[quiz.index];
+        quiz.typed = '';
+        quiz.locked = false;
+        quiz.hintUsed = false;
 
-        const fb = document.getElementById('feedback-banner');
-        fb.className = 'feedback-bar';
-        fb.textContent = 'Type or tap your answer!';
+        document.getElementById('quiz-q-label').textContent = q.label;
+        document.getElementById('quiz-q-text').textContent = q.text;
+        var ansEl = document.getElementById('quiz-answer-display');
+        ansEl.textContent = '?';
+        ansEl.className = 'answer-display';
+        var fb = document.getElementById('quiz-feedback');
+        fb.textContent = '';
+        fb.className = 'feedback-banner';
 
-        const hintBtn = document.getElementById('btn-hint-array');
-        if (q.showVisualNow) {
-          hintBtn.classList.add('hidden');
-          renderVisualGroups(q, false);
+        document.getElementById('btn-bot-hint').classList.add('hidden');
+        document.getElementById('hint-panel').classList.add('hidden');
+
+        if (quiz.stage === 6) {
+          document.getElementById('quiz-q-counter').textContent = 'Answered: ' + quiz.score;
         } else {
-          hintBtn.classList.remove('hidden');
-          document.getElementById('visual-array-area').innerHTML =
-            '<span style="font-size:0.82rem; font-weight:800; color:#64748b;">Need a visual clue? Tap <strong style="color:#b45309;">💡 Show Groups</strong> above!</span>';
+          document.getElementById('quiz-q-counter').textContent = 'Q ' + (quiz.index + 1) + ' / 10';
+          document.getElementById('quiz-progress-fill').style.width = ((quiz.index / 10) * 100) + '%';
         }
+        document.getElementById('quiz-streak-pill').textContent = '🔥 Streak: ' + quiz.streak;
 
-        syncControlsMode();
-        if (gameState.inputMode === 'choices') {
-          renderChoices(q.answer);
-        }
+        var useChoices = state.inputMode === 'choices';
+        document.getElementById('input-keypad').classList.toggle('hidden', useChoices);
+        document.getElementById('input-choices').classList.toggle('hidden', !useChoices);
+        document.getElementById('btn-toggle-input-mode').textContent = useChoices
+          ? '🔢 Switch to Number Pad' : '🎯 Switch to 4 Choices';
+        if (useChoices) renderChoices(q.answer);
       }
 
       function renderChoices(correctVal) {
-        const tbl = gameState.activeTable;
-        const set = new Set([correctVal]);
-        const pool = [
-          correctVal + tbl,
-          Math.max(1, correctVal - tbl),
-          correctVal + 1,
-          Math.max(1, correctVal - 1),
-          correctVal + 2,
-          tbl * 2, tbl * 3, tbl * 5, tbl * 10
-        ].sort(function () { return Math.random() - 0.5; });
-
-        for (let i = 0; i < pool.length; i++) {
-          if (set.size >= 4) break;
-          if (pool[i] > 0) set.add(pool[i]);
+        var set = [correctVal];
+        var tries = 0;
+        while (set.length < 4 && tries < 40) {
+          tries++;
+          var offset = (Math.floor(Math.random() * 5) + 1) * (Math.random() < 0.5 ? 1 : -1);
+          var cand = Math.max(0, correctVal + offset * (Math.random() < 0.5 ? 1 : state.activeTable));
+          if (cand !== correctVal && set.indexOf(cand) === -1) set.push(cand);
         }
-
-        const arr = Array.from(set).sort(function () { return Math.random() - 0.5; });
-        const colors = ['btn-blue', 'btn-purple', 'btn-amber', 'btn-green'];
-
-        document.getElementById('controls-choices').innerHTML = arr.map(function (val, idx) {
-          return '<button type="button" data-choice="' + val + '" class="btn ' + colors[idx % 4] + ' choice-btn">' + val + '</button>';
+        set = shuffle(set);
+        document.getElementById('input-choices').innerHTML = set.map(function (val) {
+          return '<button type="button" class="choice-btn" data-choice="' + val + '">' + val + '</button>';
         }).join('');
       }
 
-      function pressDigit(d) {
-        if (inputLocked) return;
-        SoundFX.click();
-        if (typedAnswer.length >= 3) return;
-        typedAnswer += d;
-        const slot = document.getElementById('answer-slot');
-        if (slot) slot.textContent = typedAnswer;
-      }
+      function showBotHint() {
+        var q = quiz.questions[quiz.index];
+        if (!q) return;
+        SFX.click();
+        quiz.hintUsed = true;
+        document.getElementById('hint-panel').classList.remove('hidden');
+        document.getElementById('hint-text').textContent = q.kind === 'div'
+          ? 'Share ' + (q.groups * q.perGroup) + ' into ' + q.groups + ' equal groups — how many in each?'
+          : 'Count ' + q.groups + ' groups of ' + q.perGroup + '!';
 
-      function pressBackspace() {
-        if (inputLocked) return;
-        SoundFX.click();
-        typedAnswer = typedAnswer.slice(0, -1);
-        const slot = document.getElementById('answer-slot');
-        if (slot) slot.textContent = typedAnswer === '' ? '?' : typedAnswer;
+        var showGroups = Math.min(q.groups, 10);
+        var showDots = Math.min(q.perGroup, 10);
+        var html = '';
+        for (var g = 0; g < showGroups; g++) {
+          html += '<div class="hint-pod">';
+          for (var d = 0; d < showDots; d++) html += '<span class="hint-dot"></span>';
+          if (q.perGroup > 10) html += '<span>+' + (q.perGroup - 10) + '</span>';
+          html += '</div>';
+        }
+        if (q.groups > 10) html += '<div class="hint-pod">+' + (q.groups - 10) + ' more</div>';
+        document.getElementById('hint-groups').innerHTML = html;
       }
 
       function submitAnswer(val) {
-        if (inputLocked) return;
-        const q = questions[qIndex];
-        if (!q) return;
+        if (quiz.locked) return;
+        var q = quiz.questions[quiz.index];
+        var ansEl = document.getElementById('quiz-answer-display');
+        var fb = document.getElementById('quiz-feedback');
+        var numVal = parseInt(val, 10);
+        if (isNaN(numVal)) {
+          fb.textContent = 'Type a number first!';
+          fb.className = 'feedback-banner err';
+          return;
+        }
+        ansEl.textContent = String(numVal);
 
-        const slot = document.getElementById('answer-slot');
-        const fb = document.getElementById('feedback-banner');
-        const card = document.getElementById('question-card');
+        if (numVal === q.answer) {
+          quiz.locked = true;
+          quiz.score++;
+          quiz.streak++;
+          if (quiz.streak > quiz.bestStreak) quiz.bestStreak = quiz.streak;
 
-        if (slot) slot.textContent = String(val);
+          var baseReward = quiz.hintUsed ? 1 : 2;
+          var streakBonus = quiz.streak >= 2 ? Math.min(quiz.streak - 1, 5) : 0;
+          if (quiz.hintUsed) streakBonus = Math.floor(streakBonus / 2);
+          var gained = baseReward + streakBonus;
+          quiz.boltsEarned += gained;
+          state.bolts += gained;
+          saveState();
+          document.getElementById('header-bolts').textContent = String(state.bolts);
 
-        if (val === q.answer) {
-          inputLocked = true;
-          SoundFX.correct();
-          roundScore++;
-          streak++;
-          document.getElementById('game-streak').textContent = String(streak);
+          ansEl.className = 'answer-display correct';
+          fb.textContent = streakBonus > 0
+            ? '🎉 Awesome! +' + gained + ' bolts (🔥 +' + streakBonus + ' streak bonus!)'
+            : '✅ Great job! +' + gained + ' bolts!';
+          fb.className = 'feedback-banner ok';
+          document.getElementById('quiz-streak-pill').textContent = '🔥 Streak: ' + quiz.streak;
+          SFX.correct();
 
-          if (slot) slot.className = 'answer-slot correct';
-          const cheers = ['Awesome!', 'Spot on!', 'Turbo Bot!', 'Super Maths!', 'Brilliant!', 'Nailed it!'];
-          const c = cheers[Math.floor(Math.random() * cheers.length)];
-          fb.className = 'feedback-bar good';
-          fb.textContent = '✅ ' + c + ' ' + q.explain;
-
-          spawnConfetti();
-          setTimeout(function () {
-            qIndex++;
-            if (qIndex < questions.length) {
-              renderQuestion();
-            } else {
-              completeStage();
-            }
-          }, 1100);
+          setTimeout(function () { quiz.index++; renderCurrentQuestion(); }, quiz.stage === 6 ? 420 : 720);
         } else {
-          SoundFX.wrong();
-          streak = 0;
-          document.getElementById('game-streak').textContent = '0';
-
-          card.classList.remove('shake');
-          void card.offsetWidth;
-          card.classList.add('shake');
-
-          if (slot) slot.className = 'answer-slot wrong';
-          renderVisualGroups(q, true);
-          document.getElementById('btn-hint-array').classList.add('hidden');
-
-          fb.className = 'feedback-bar retry';
-          fb.textContent = '🤔 Almost! Count the groups above in ' + gameState.activeTable + 's and try again!';
-
-          typedAnswer = '';
+          quiz.streak = 0;
+          ansEl.className = 'answer-display wrong';
+          fb.textContent = 'Not quite — try again! Need help? Tap Bot Hint.';
+          fb.className = 'feedback-banner err';
+          document.getElementById('quiz-streak-pill').textContent = '🔥 Streak: 0';
+          document.getElementById('btn-bot-hint').classList.remove('hidden');
+          SFX.wrong();
+          quiz.typed = '';
           setTimeout(function () {
-            if (!inputLocked && slot) {
-              slot.textContent = '?';
-              slot.className = 'answer-slot';
-            }
-          }, 850);
+            if (!quiz.locked) { ansEl.textContent = '?'; ansEl.className = 'answer-display'; }
+          }, 550);
         }
       }
 
-      function completeStage() {
-        SoundFX.winRound();
-        const tbl = gameState.activeTable;
-        const rec = ensureTableRecord(gameState, tbl);
+      function finishRound() {
+        stopQuizTimer();
+        var bestBonus = quiz.bestStreak >= 3 ? quiz.bestStreak * 2 : 0;
+        if (bestBonus > 0) { state.bolts += bestBonus; quiz.boltsEarned += bestBonus; }
 
-        const stageBonus = [0, 6, 8, 10, 12, 16][currentStageId] || 8;
-        const earnedBolts = roundScore * 2 + stageBonus;
-        const pct = roundScore / questions.length;
-        const earnedStars = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : 1;
-
-        gameState.bolts += earnedBolts;
-
-        const prevStars = rec.stars[currentStageId] || 0;
-        if (earnedStars > prevStars) {
-          gameState.stars += (earnedStars - prevStars);
-          rec.stars[currentStageId] = earnedStars;
-        }
-        if (roundScore > (rec.best[currentStageId] || 0)) {
-          rec.best[currentStageId] = roundScore;
-        }
+        var stats = getTableStats(state.activeTable);
+        var cur = stats[quiz.stage] || { stars: 0, best: 0 };
+        var stars = quiz.stage === 6
+          ? (quiz.score >= 12 ? 3 : quiz.score >= 6 ? 2 : 1)
+          : (quiz.score >= 9 ? 3 : quiz.score >= 6 ? 2 : 1);
+        if (quiz.score > cur.best) cur.best = quiz.score;
+        if (stars > cur.stars) cur.stars = stars;
+        stats[quiz.stage] = cur;
         saveState();
 
-        document.getElementById('summary-robot').innerHTML = renderRobotSVG();
-        document.getElementById('summary-score').textContent = roundScore + ' / ' + questions.length;
-        document.getElementById('summary-bolts').textContent = '+' + earnedBolts + ' 🔩';
-        document.getElementById('summary-stars').textContent = '⭐'.repeat(earnedStars);
-        document.getElementById('summary-headline').textContent =
-          earnedStars === 3 ? 'Legendary Bot Master!' : earnedStars === 2 ? 'Super Charged Work!' : 'Great Practice Run!';
+        document.getElementById('summary-heading').textContent = 'Awesome Work, ' + state.playerName + '!';
+        document.getElementById('summary-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+        document.getElementById('summary-score').textContent = quiz.stage === 6 ? String(quiz.score) : quiz.score + '/10';
+        document.getElementById('summary-bolts').textContent = '+' + quiz.boltsEarned + ' 🔩';
+        document.getElementById('summary-streak').textContent = '🔥 ' + quiz.bestStreak;
+        document.getElementById('summary-bonus-note').textContent = bestBonus > 0 ? 'Includes 🔥 +' + bestBonus + ' Best Streak Bonus Bolts!' : '';
+        document.getElementById('summary-bot-preview').innerHTML = renderBotSVG();
+        refreshHeaderAndHome();
+        showView('view-summary');
+        burstConfetti();
+        SFX.unlock();
+      }
 
-        const nextBtn = document.getElementById('btn-next-stage');
-        if (currentStageId < 5) {
-          nextBtn.classList.remove('hidden');
-          nextBtn.textContent = '⏭️ Stage ' + (currentStageId + 1);
+      /* -------------------------------------------------
+         9. WORKSHOP
+         ------------------------------------------------- */
+      function renderWorkshop() {
+        document.getElementById('ws-bolts').textContent = String(state.bolts);
+        document.getElementById('ws-bot-preview').innerHTML = renderBotSVG();
+        document.getElementById('ws-tabs').innerHTML = SHOP_CATEGORIES.map(function (c) {
+          return '<button type="button" class="ws-tab ' + (c.id === currentWsCategory ? 'active' : '') + '" data-cat="' + c.id + '">' + c.label + '</button>';
+        }).join('');
+
+        var list = SHOP_ITEMS[currentWsCategory] || [];
+        document.getElementById('ws-grid').innerHTML = list.map(function (item) {
+          var owned = state.unlocked.indexOf(item.id) !== -1;
+          var equipped = state.equipped[currentWsCategory] === item.id;
+          var swatch = item.color
+            ? '<div class="ws-swatch" style="background:' + item.color + ';"></div>'
+            : '<div class="ws-swatch">' + (item.icon || '🤖') + '</div>';
+          return (
+            '<button type="button" class="ws-item ' + (equipped ? 'equipped' : '') + '" data-item="' + item.id + '">' +
+              swatch + '<div class="ws-name">' + item.name + '</div>' +
+              '<div class="ws-status">' + (equipped ? 'Equipped' : (owned ? 'Equip' : '🔩 ' + item.cost)) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function handleShopItemClick(itemId) {
+        var list = SHOP_ITEMS[currentWsCategory] || [];
+        var item = list.find(function (x) { return x.id === itemId; });
+        if (!item) return;
+        if (state.unlocked.indexOf(item.id) !== -1) {
+          state.equipped[currentWsCategory] = item.id;
+          SFX.click();
+        } else if (state.bolts >= item.cost) {
+          state.bolts -= item.cost;
+          state.unlocked.push(item.id);
+          state.equipped[currentWsCategory] = item.id;
+          SFX.unlock();
+          burstConfetti();
         } else {
-          nextBtn.classList.add('hidden');
+          SFX.wrong();
+          return;
         }
-
-        navigateTo('summary');
-        spawnConfetti();
+        saveState();
+        renderWorkshop();
+        refreshHeaderAndHome();
       }
 
-      /* =========================================================================
-         7. UI RENDERING: STAGES, WORKSHOP, CHART & PARENT MODAL
-         ========================================================================= */
-      function renderStagesGrid() {
-        const tbl = gameState.activeTable;
-        const rec = ensureTableRecord(gameState, tbl);
-        const stages = getStagesConfig(tbl);
-        const grid = document.getElementById('stages-grid');
-
-        grid.innerHTML = stages.map(function (st) {
-          const starsCount = rec.stars[st.id] || 0;
-          const bestCount = rec.best[st.id] || 0;
-          const maxQ = st.id === 1 ? 12 : 10;
-          const starsHTML = '⭐'.repeat(starsCount) + '☆'.repeat(3 - starsCount);
-
-          return (
-            '<div class="stage-card ' + st.css + '">' +
-              '<div>' +
-                '<div class="stage-top">' +
-                  '<span class="stage-pill">' + st.pill + '</span>' +
-                  '<span class="stage-stars" title="' + starsCount + '/3 Stars">' + starsHTML + '</span>' +
-                '</div>' +
-                '<div class="stage-name">' + st.name + '</div>' +
-                '<div class="stage-desc">' + st.desc + '</div>' +
-              '</div>' +
-              '<div>' +
-                '<div class="stage-meta">' +
-                  '<span>Best: ' + bestCount + '/' + maxQ + '</span>' +
-                  '<span>Up to ' + st.boltsReward + '</span>' +
-                '</div>' +
-                '<button type="button" data-start-stage="' + st.id + '" class="btn ' + st.btnClass + ' stage-play-btn">' +
-                  '▶️ Play Stage ' + st.id +
-                '</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-      }
-
-      function renderWorkshopItems() {
-        const grid = document.getElementById('shop-items-grid');
-        const items = SHOP_ITEMS.filter(function (i) { return i.category === activeShopCat; });
-
-        grid.innerHTML = items.map(function (item) {
-          const unlocked = gameState.unlockedItems.indexOf(item.id) !== -1;
-          const equipped = gameState.equipped[item.category] === item.id;
-          const canBuy = gameState.bolts >= item.cost;
-
-          let actionHTML = '';
-          if (equipped) {
-            actionHTML = '<div class="equipped-tag">✅ Equipped</div>';
-          } else if (unlocked) {
-            actionHTML = '<button type="button" data-equip-item="' + item.id + '" class="btn btn-blue item-btn">Equip</button>';
-          } else {
-            actionHTML = '<button type="button" data-buy-item="' + item.id + '" ' + (canBuy ? '' : 'disabled') + ' class="btn btn-amber item-btn">🔩 ' + item.cost + '</button>';
-          }
-
-          return (
-            '<div class="shop-item ' + (equipped ? 'equipped' : '') + '">' +
-              '<div class="item-icon">' + item.icon + '</div>' +
-              '<div class="item-name">' + item.name + '</div>' +
-              actionHTML +
-            '</div>'
-          );
-        }).join('');
-      }
-
-      function renderChartModal() {
-        const tbl = gameState.activeTable;
-        document.getElementById('chart-modal-title').textContent = '📋 ' + tbl + ' Times Table Helper';
-        const steps = [];
-        for (let i = 1; i <= 12; i++) steps.push(i * tbl);
-        document.getElementById('chart-skip-text').textContent =
-          'Count in steps of ' + tbl + ': ' + steps.join(', ') + '!';
-
-        let html = '';
-        for (let i = 1; i <= 12; i++) {
-          html +=
-            '<div class="chart-row">' +
-              '<span>' + i + ' × ' + tbl + '</span>' +
-              '<span style="color:#0284c7;">= ' + (i * tbl) + '</span>' +
-            '</div>';
-        }
+      /* -------------------------------------------------
+         10. MODALS
+         ------------------------------------------------- */
+      function openChartModal() {
+        var tbl = state.activeTable;
+        document.getElementById('chart-modal-title').textContent = '📊 ' + tbl + '× Table (1 to 20)';
+        var html = '';
+        for (var i = 1; i <= 20; i++) html += '<div class="chart-row"><span>' + i + ' × ' + tbl + '</span><span>' + (i * tbl) + '</span></div>';
         document.getElementById('chart-grid').innerHTML = html;
+        document.getElementById('chart-modal').classList.remove('hidden');
       }
 
-      function renderParentTableGrid() {
-        const grid = document.getElementById('parent-table-grid');
-        let html = '';
-        for (let t = 1; t <= 10; t++) {
-          const meta = TABLE_META[t];
-          const isActive = gameState.activeTable === t;
+      function renderParentTables() {
+        var html = '';
+        for (var t = 1; t <= 10; t++) {
+          var stats = getTableStats(t);
+          var totalStars = 0;
+          for (var s = 1; s <= 6; s++) totalStars += (stats[s] ? stats[s].stars : 0);
           html +=
-            '<button type="button" data-select-table="' + t + '" class="table-choice-btn ' + (isActive ? 'active' : '') + '">' +
-              '<span class="tc-num">' + t + '×</span>' +
-              '<span class="tc-yr">' + meta.tag + '</span>' +
+            '<button type="button" class="table-btn ' + (t === state.activeTable ? 'active' : '') + '" data-table="' + t + '">' +
+              '<span>' + t + '×</span><span class="yr-badge">' + YEAR_BADGES[t] + '</span><span style="font-size:0.65rem;">⭐' + totalStars + '</span>' +
             '</button>';
         }
-        grid.innerHTML = html;
+        document.getElementById('parent-table-grid').innerHTML = html;
       }
 
-      function refreshAllUI() {
-        const tbl = gameState.activeTable;
-        const meta = TABLE_META[tbl] || TABLE_META[2];
-
-        document.getElementById('header-table-label').textContent = tbl + '× Table';
-        document.getElementById('header-bolts').textContent = String(gameState.bolts);
-        document.getElementById('header-stars').textContent = String(gameState.stars);
-        document.getElementById('btn-chart-text').textContent = tbl + '× Chart';
-        document.getElementById('workshop-bolts').textContent = String(gameState.bolts);
-
-        document.getElementById('home-curriculum-badge').textContent =
-          '🇬🇧 UK ' + meta.year + ' Mastery • ' + tbl + ' Times Table';
-        document.getElementById('home-hero-title').innerHTML =
-          'Power Up Your Bot with the <span>' + tbl + ' Times Table!</span>';
-        document.getElementById('stages-section-title').textContent =
-          'Training Stages — ' + tbl + '× Table';
-
-        document.getElementById('home-robot-box').innerHTML = renderRobotSVG();
-        document.getElementById('workshop-robot-preview').innerHTML = renderRobotSVG();
-
-        renderStagesGrid();
-        renderChartModal();
-        renderParentTableGrid();
-        syncInputPrefButtons();
+      function openParentModal() {
+        document.getElementById('parent-player-input').value = state.playerName;
+        document.getElementById('parent-bot-input').value = state.botName;
+        document.getElementById('reset-step-1').classList.remove('hidden');
+        document.getElementById('reset-step-2').classList.add('hidden');
+        renderParentTables();
+        document.getElementById('parent-modal').classList.remove('hidden');
       }
 
-      function syncInputPrefButtons() {
-        const k = document.getElementById('pref-keypad');
-        const c = document.getElementById('pref-choices');
-        if (gameState.inputMode === 'keypad') {
-          k.classList.add('active');
-          c.classList.remove('active');
-        } else {
-          c.classList.add('active');
-          k.classList.remove('active');
-        }
+      function openWelcomeModal() {
+        document.getElementById('welcome-player-input').value = state.playerName === 'Champion' ? '' : state.playerName;
+        document.getElementById('welcome-bot-input').value = state.botName === 'Sparky' ? '' : state.botName;
+        document.getElementById('welcome-modal').classList.remove('hidden');
       }
 
-      function syncControlsMode() {
-        const kp = document.getElementById('controls-keypad');
-        const ch = document.getElementById('controls-choices');
-        const ic = document.getElementById('in-game-mode-icon');
-        if (gameState.inputMode === 'keypad') {
-          kp.classList.remove('hidden');
-          ch.classList.add('hidden');
-          ic.textContent = '🎯';
-        } else {
-          kp.classList.add('hidden');
-          ch.classList.remove('hidden');
-          ic.textContent = '🔢';
-        }
+      function openJukeboxModal() {
+        updateMusicUI();
+        document.getElementById('jukebox-modal').classList.remove('hidden');
       }
 
-      function navigateTo(view) {
-        ['home', 'game', 'summary', 'workshop'].forEach(function (v) {
-          const el = document.getElementById('view-' + v);
-          if (el) el.classList.add('hidden');
-        });
-        const target = document.getElementById('view-' + view);
-        if (target) target.classList.remove('hidden');
+      /* -------------------------------------------------
+         11. EVENT BINDINGS
+         ------------------------------------------------- */
+      function bindEvents() {
+        document.getElementById('brand-home-btn').addEventListener('click', function () { SFX.click(); refreshHeaderAndHome(); showView('view-home'); });
+        document.getElementById('btn-open-workshop').addEventListener('click', function () { SFX.click(); renderWorkshop(); showView('view-workshop'); });
+        document.getElementById('home-bot-preview').addEventListener('click', function () { SFX.click(); renderWorkshop(); showView('view-workshop'); });
+        document.getElementById('btn-ws-back').addEventListener('click', function () { SFX.click(); refreshHeaderAndHome(); showView('view-home'); });
+        document.getElementById('btn-quiz-back').addEventListener('click', function () { SFX.click(); refreshHeaderAndHome(); showView('view-home'); });
+        document.getElementById('btn-summary-home').addEventListener('click', function () { SFX.click(); refreshHeaderAndHome(); showView('view-home'); });
+        document.getElementById('btn-summary-replay').addEventListener('click', function () { startStage(quiz.stage); });
+        document.getElementById('btn-summary-workshop').addEventListener('click', function () { SFX.click(); renderWorkshop(); showView('view-workshop'); });
 
-        if (view === 'workshop') {
-          renderWorkshopItems();
-        }
-        refreshAllUI();
-      }
-
-      /* =========================================================================
-         8. EVENT LISTENERS & KEYBOARD SUPPORT
-         ========================================================================= */
-      function bindAllEvents() {
-        document.addEventListener('click', function (e) {
-          const navBtn = e.target.closest('[data-nav]');
-          if (navBtn) {
-            SoundFX.click();
-            navigateTo(navBtn.getAttribute('data-nav'));
-            return;
-          }
-
-          const stageBtn = e.target.closest('[data-start-stage]');
-          if (stageBtn) {
-            startStage(parseInt(stageBtn.getAttribute('data-start-stage'), 10));
-            return;
-          }
-
-          const modeBtn = e.target.closest('[data-input-mode]');
-          if (modeBtn) {
-            SoundFX.click();
-            gameState.inputMode = modeBtn.getAttribute('data-input-mode');
-            saveState();
-            return;
-          }
-
-          const digitBtn = e.target.closest('[data-digit]');
-          if (digitBtn) {
-            pressDigit(digitBtn.getAttribute('data-digit'));
-            return;
-          }
-
-          const choiceBtn = e.target.closest('[data-choice]');
-          if (choiceBtn) {
-            submitAnswer(parseInt(choiceBtn.getAttribute('data-choice'), 10));
-            return;
-          }
-
-          const shopCatBtn = e.target.closest('[data-shop-cat]');
-          if (shopCatBtn) {
-            SoundFX.click();
-            activeShopCat = shopCatBtn.getAttribute('data-shop-cat');
-            document.querySelectorAll('.shop-tab').forEach(function (t) {
-              t.classList.remove('active');
-            });
-            shopCatBtn.classList.add('active');
-            renderWorkshopItems();
-            return;
-          }
-
-          const buyBtn = e.target.closest('[data-buy-item]');
-          if (buyBtn && !buyBtn.disabled) {
-            const id = buyBtn.getAttribute('data-buy-item');
-            const item = SHOP_ITEMS.find(function (i) { return i.id === id; });
-            if (item && gameState.bolts >= item.cost) {
-              SoundFX.unlock();
-              gameState.bolts -= item.cost;
-              if (gameState.unlockedItems.indexOf(id) === -1) {
-                gameState.unlockedItems.push(id);
-              }
-              gameState.equipped[item.category] = id;
-              saveState();
-              renderWorkshopItems();
-              spawnConfetti();
-            }
-            return;
-          }
-
-          const equipBtn = e.target.closest('[data-equip-item]');
-          if (equipBtn) {
-            const id = equipBtn.getAttribute('data-equip-item');
-            const item = SHOP_ITEMS.find(function (i) { return i.id === id; });
-            if (item) {
-              SoundFX.click();
-              gameState.equipped[item.category] = id;
-              saveState();
-              renderWorkshopItems();
-            }
-            return;
-          }
-
-          const tableBtn = e.target.closest('[data-select-table]');
-          if (tableBtn) {
-            SoundFX.click();
-            gameState.activeTable = parseInt(tableBtn.getAttribute('data-select-table'), 10);
-            ensureTableRecord(gameState, gameState.activeTable);
-            saveState();
-            return;
-          }
-
-          if (e.target.closest('[data-close-chart]')) {
-            SoundFX.click();
-            document.getElementById('chart-modal').classList.add('hidden');
-            return;
-          }
-
-          if (e.target.closest('[data-close-parent]')) {
-            SoundFX.click();
-            document.getElementById('parent-modal').classList.add('hidden');
-            return;
-          }
+        document.getElementById('btn-sfx-toggle').addEventListener('click', function () {
+          state.sfxOn = !state.sfxOn; saveState(); refreshHeaderAndHome(); if (state.sfxOn) SFX.click();
         });
 
-        document.getElementById('btn-open-chart').addEventListener('click', function () {
-          SoundFX.click();
-          document.getElementById('chart-modal').classList.remove('hidden');
-        });
-
-        document.getElementById('btn-mute').addEventListener('click', function () {
-          SoundFX.muted = !SoundFX.muted;
-          document.getElementById('btn-mute').textContent = SoundFX.muted ? '🔇' : '🔊';
-          if (!SoundFX.muted) SoundFX.click();
-        });
-
-        document.getElementById('btn-open-parent').addEventListener('click', function () {
-          SoundFX.click();
-          document.getElementById('reset-confirm-row').classList.remove('hidden');
-          document.getElementById('reset-final-row').classList.add('hidden');
-          document.getElementById('reset-done-msg').classList.add('hidden');
-          document.getElementById('parent-modal').classList.remove('hidden');
-        });
-
-        document.getElementById('btn-arm-reset').addEventListener('click', function () {
-          SoundFX.click();
-          document.getElementById('reset-confirm-row').classList.add('hidden');
-          document.getElementById('reset-final-row').classList.remove('hidden');
-        });
-
-        document.getElementById('btn-cancel-reset').addEventListener('click', function () {
-          SoundFX.click();
-          document.getElementById('reset-final-row').classList.add('hidden');
-          document.getElementById('reset-confirm-row').classList.remove('hidden');
-        });
-
-        document.getElementById('btn-confirm-reset').addEventListener('click', function () {
-          SoundFX.wrong();
-          try {
-            if (typeof window.localStorage !== 'undefined') {
-              window.localStorage.removeItem(STORAGE_KEY);
-            }
-          } catch (e) {}
-          gameState = cloneDefault();
-          ensureTableRecord(gameState, gameState.activeTable);
+        document.getElementById('btn-jukebox-open').addEventListener('click', function () { SFX.click(); openJukeboxModal(); });
+        document.getElementById('btn-home-jukebox').addEventListener('click', function () { SFX.click(); openJukeboxModal(); });
+        document.getElementById('btn-jukebox-close').addEventListener('click', function () { document.getElementById('jukebox-modal').classList.add('hidden'); });
+        document.getElementById('btn-jukebox-play').addEventListener('click', function () { if (musicPlaying) stopMusicLoop(); else startMusicLoop(); });
+        document.getElementById('btn-jukebox-next').addEventListener('click', function () {
+          state.musicTrack = (state.musicTrack + 1) % MUSIC_TRACKS.length;
           saveState();
-          navigateTo('home');
-
-          document.getElementById('reset-final-row').classList.add('hidden');
-          document.getElementById('reset-confirm-row').classList.remove('hidden');
-          document.getElementById('reset-done-msg').classList.remove('hidden');
+          startMusicLoop();
         });
-
-        document.getElementById('btn-hint-array').addEventListener('click', function () {
-          if (!questions[qIndex]) return;
-          SoundFX.click();
-          renderVisualGroups(questions[qIndex], true);
-          document.getElementById('btn-hint-array').classList.add('hidden');
-        });
-
-        document.getElementById('btn-toggle-mode-ingame').addEventListener('click', function () {
-          SoundFX.click();
-          gameState.inputMode = gameState.inputMode === 'keypad' ? 'choices' : 'keypad';
+        document.getElementById('jukebox-grid').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-track]');
+          if (!btn) return;
+          state.musicTrack = parseInt(btn.getAttribute('data-track'), 10);
           saveState();
-          syncControlsMode();
-          if (gameState.inputMode === 'choices' && questions[qIndex]) {
-            renderChoices(questions[qIndex].answer);
-          }
+          startMusicLoop();
         });
 
-        document.getElementById('btn-keypad-back').addEventListener('click', pressBackspace);
+        document.getElementById('btn-chart-open').addEventListener('click', function () { SFX.click(); openChartModal(); });
+        document.getElementById('btn-chart-close').addEventListener('click', function () { document.getElementById('chart-modal').classList.add('hidden'); });
+        document.getElementById('btn-parent-open').addEventListener('click', function () { SFX.click(); openParentModal(); });
+        document.getElementById('btn-parent-close').addEventListener('click', function () { document.getElementById('parent-modal').classList.add('hidden'); });
 
-        document.getElementById('btn-submit-keypad').addEventListener('click', function () {
-          if (typedAnswer !== '') {
-            submitAnswer(parseInt(typedAnswer, 10));
-          }
+        document.getElementById('stage-grid').addEventListener('click', function (e) {
+          var card = e.target.closest('[data-stage]');
+          if (card) startStage(parseInt(card.getAttribute('data-stage'), 10));
         });
 
-        document.getElementById('btn-play-again').addEventListener('click', function () {
-          startStage(currentStageId);
+        document.getElementById('btn-bot-hint').addEventListener('click', showBotHint);
+        document.getElementById('btn-toggle-input-mode').addEventListener('click', function () {
+          SFX.click();
+          state.inputMode = state.inputMode === 'keypad' ? 'choices' : 'keypad';
+          saveState();
+          renderCurrentQuestion();
         });
 
-        document.getElementById('btn-next-stage').addEventListener('click', function () {
-          if (currentStageId < 5) {
-            startStage(currentStageId + 1);
-          }
+        document.getElementById('input-keypad').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-key]');
+          if (!btn || quiz.locked) return;
+          var key = btn.getAttribute('data-key');
+          SFX.click();
+          if (key === 'clear') quiz.typed = '';
+          else if (key === 'back') quiz.typed = quiz.typed.slice(0, -1);
+          else if (quiz.typed.length < 4) quiz.typed += key;
+          var ansEl = document.getElementById('quiz-answer-display');
+          ansEl.textContent = quiz.typed || '?';
+          ansEl.className = 'answer-display';
         });
 
-        document.addEventListener('keydown', function (e) {
-          const gameView = document.getElementById('view-game');
-          if (!gameView || gameView.classList.contains('hidden')) return;
-          if (gameState.inputMode !== 'keypad') return;
+        document.getElementById('btn-keypad-submit').addEventListener('click', function () { submitAnswer(quiz.typed); });
+        document.getElementById('input-choices').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-choice]');
+          if (btn) submitAnswer(btn.getAttribute('data-choice'));
+        });
 
-          if (e.key >= '0' && e.key <= '9') {
-            pressDigit(e.key);
-          } else if (e.key === 'Backspace' || e.key === 'Delete') {
-            pressBackspace();
-          } else if (e.key === 'Enter') {
-            e.preventDefault();
-            if (typedAnswer !== '') submitAnswer(parseInt(typedAnswer, 10));
-          }
+        document.getElementById('ws-tabs').addEventListener('click', function (e) {
+          var tab = e.target.closest('[data-cat]');
+          if (!tab) return;
+          SFX.click();
+          currentWsCategory = tab.getAttribute('data-cat');
+          renderWorkshop();
+        });
+        document.getElementById('ws-grid').addEventListener('click', function (e) {
+          var item = e.target.closest('[data-item]');
+          if (item) handleShopItemClick(item.getAttribute('data-item'));
+        });
+
+        document.getElementById('parent-table-grid').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-table]');
+          if (!btn) return;
+          SFX.click();
+          state.activeTable = parseInt(btn.getAttribute('data-table'), 10);
+          saveState();
+          renderParentTables();
+          refreshHeaderAndHome();
+        });
+
+        document.getElementById('btn-parent-save-names').addEventListener('click', function () {
+          var pName = document.getElementById('parent-player-input').value.trim();
+          var bName = document.getElementById('parent-bot-input').value.trim();
+          if (pName) state.playerName = pName;
+          if (bName) state.botName = bName;
+          saveState();
+          refreshHeaderAndHome();
+          SFX.unlock();
+        });
+
+        document.getElementById('btn-reset-ask').addEventListener('click', function () {
+          document.getElementById('reset-step-1').classList.add('hidden');
+          document.getElementById('reset-step-2').classList.remove('hidden');
+        });
+        document.getElementById('btn-reset-cancel').addEventListener('click', function () {
+          document.getElementById('reset-step-2').classList.add('hidden');
+          document.getElementById('reset-step-1').classList.remove('hidden');
+        });
+        document.getElementById('btn-reset-confirm').addEventListener('click', function () {
+          try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          stopMusicLoop();
+          stopQuizTimer();
+          state = getDefaultState();
+          saveState();
+          document.getElementById('parent-modal').classList.add('hidden');
+          refreshHeaderAndHome();
+          showView('view-home');
+          openWelcomeModal();
+        });
+
+        document.getElementById('btn-welcome-start').addEventListener('click', function () {
+          var pName = document.getElementById('welcome-player-input').value.trim();
+          var bName = document.getElementById('welcome-bot-input').value.trim();
+          if (pName) state.playerName = pName;
+          if (bName) state.botName = bName;
+          state.setupComplete = true;
+          saveState();
+          document.getElementById('welcome-modal').classList.add('hidden');
+          refreshHeaderAndHome();
+          burstConfetti();
+          SFX.unlock();
+        });
+        document.getElementById('btn-welcome-skip').addEventListener('click', function () {
+          state.setupComplete = true;
+          saveState();
+          document.getElementById('welcome-modal').classList.add('hidden');
+          refreshHeaderAndHome();
+          SFX.click();
         });
       }
 
-      /* =========================================================================
-         9. BOOTSTRAP
-         ========================================================================= */
-      function init() {
-        setupPWAHomeScreen();
-        refreshAllUI();
-        bindAllEvents();
+      function boot() {
+        initPWA();
+        refreshHeaderAndHome();
+        bindEvents();
+        if (!state.setupComplete) openWelcomeModal();
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+      else boot();
     })();
   </script>
 </body>
